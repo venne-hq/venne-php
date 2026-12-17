@@ -1,14 +1,14 @@
 {
-  "name": "venne-tech/venne-php",
+  "name": "venne-app/venne-php",
   "type": "library",
   "license": "MIT",
   "description": "Official PHP SDK for the Venne API which provides real-time fraud intelligence.",
   "keywords": ["venne", "fraud-intelligence", "risk", "identity", "sdk", "api"],
-  "homepage": "https://github.com/vouchsafe/venne-php",
+  "homepage": "https://github.com/venne-hq/venne-php",
   "authors": [
     {
-      "name": "Vouchsafe",
-      "homepage": "https://vouchsafe.id"
+      "name": "Venne",
+      "homepage": "https://venne.tech"
     }
   ],
   "require": {

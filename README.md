@@ -5,7 +5,7 @@ Official PHP SDK for the Venne API which provides real-time fraud intelligence.
 ## Install
 
 ```bash
-composer require venne-tech/venne-php
+composer require venne-app/venne-php
 ```
 
 Requires PHP 8.4+.
