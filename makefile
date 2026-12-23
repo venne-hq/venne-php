@@ -1,4 +1,4 @@
-SPEC_URL = https://venne.app/openapi/swagger-v2.json
+SPEC_URL = https://venne.app/openapi/venne-v2.json
 
 generate:
 	curl -fsSL "$(SPEC_URL)" -o swagger-v2-raw.json

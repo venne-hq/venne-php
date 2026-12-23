@@ -25,7 +25,7 @@ final class VenneApiClient
         $this->clientSecret = (string) $opts['client_secret'];
         $this->baseUrl = isset($opts['base_url'])
             ? rtrim((string) $opts['base_url'], '/')
-            : 'https://venne.app/api/v2';
+            : 'https://api.venne.app/v2';
 
         $this->api = new \Venne\OpenAPI\Resource\Api(fn () => $this->authedClient());
     }
