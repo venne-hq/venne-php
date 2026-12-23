@@ -29,24 +29,28 @@ class RefereeChecksNormalizer implements DenormalizerInterface, NormalizerInterf
     {
         $object = new \Venne\OpenAPI\Model\RefereeChecks();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Venne\OpenAPI\Model\RefereeChecks::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('professional_email_accepted', $data)) {
-            $object->setProfessionalEmailAccepted($this->denormalizer->denormalize($data['professional_email_accepted'], \Venne\OpenAPI\Model\SessionCheck::class, 'json', $context));
+            $object->professionalEmailAccepted = $this->denormalizer->denormalize($data['professional_email_accepted'], \Venne\OpenAPI\Model\SessionCheck::class, 'json', $context);
         }
         return $object;
     }
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if ($data->isInitialized('professionalEmailAccepted') && null !== $data->getProfessionalEmailAccepted()) {
-            $dataArray['professional_email_accepted'] = $data->getProfessionalEmailAccepted() === null ? null : new \Venne\OpenAPI\Runtime\JsonObject($this->normalizer->normalize($data->getProfessionalEmailAccepted(), 'json', $context));
+        if (array_key_exists('professionalEmailAccepted', get_object_vars($data)) && null !== ($data->professionalEmailAccepted ?? null)) {
+            $normalized = $this->normalizer->normalize($data->professionalEmailAccepted, 'json', $context);
+            $dataArray['professional_email_accepted'] = \is_iterable($normalized) ? new \Venne\OpenAPI\Runtime\JsonObject($normalized) : $normalized;
         }
         return $dataArray;
     }

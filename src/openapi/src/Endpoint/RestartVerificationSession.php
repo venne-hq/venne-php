@@ -6,8 +6,9 @@ class RestartVerificationSession extends \Venne\OpenAPI\Runtime\Client\BaseEndpo
 {
     protected $id;
     /**
-     * Restarts a verification session from the beginning, so the person can go through the flow again.
+     * Restart a verification session
      *
+     * Restarts a verification session from the beginning, so the person can go through the flow again.
      * Returns the restarted verification session. Venne emails the person a link to start again. A session that's verified, cancelled, blocked or reviewed can't be restarted.
      * @param string $id The ID of the verification session, prefixed with `vs_`.
      */
@@ -24,7 +25,7 @@ class RestartVerificationSession extends \Venne\OpenAPI\Runtime\Client\BaseEndpo
     {
         return str_replace(['{id}'], [rawurlencode($this->id)], '/verify/sessions/{id}/restart');
     }
-    public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer, $streamFactory = null): array
+    public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer): array
     {
         return [[], null];
     }
@@ -43,43 +44,53 @@ class RestartVerificationSession extends \Venne\OpenAPI\Runtime\Client\BaseEndpo
      * @throws \Venne\OpenAPI\Exception\RestartVerificationSessionUnprocessableEntityException
      * @throws \Venne\OpenAPI\Exception\RestartVerificationSessionTooManyRequestsException
      * @throws \Venne\OpenAPI\Exception\RestartVerificationSessionServiceUnavailableException
+     * @throws \Venne\OpenAPI\Exception\BadResponseException
      *
-     * @return null|\Venne\OpenAPI\Model\RetrieveSessionResponse
+     * @return \Venne\OpenAPI\Model\RetrieveSessionResponse
      */
-    protected function transformResponseBody(\Psr\Http\Message\ResponseInterface $response, \Symfony\Component\Serializer\SerializerInterface $serializer, ?string $contentType = null)
+    protected function transformResponseBody(\Symfony\Contracts\HttpClient\ResponseInterface $response, \Symfony\Component\Serializer\SerializerInterface $serializer, ?string $contentType = null)
     {
         $status = $response->getStatusCode();
-        $body = (string) $response->getBody();
-        if (is_null($contentType) === false && (200 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
-            return $serializer->deserialize($body, 'Venne\OpenAPI\Model\RetrieveSessionResponse', 'json');
+        $body = $response->getContent(false);
+        if ($contentType !== null && (200 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
+            return $this->deserializeResponse($serializer, $body, 'Venne\OpenAPI\Model\RetrieveSessionResponse', 'json');
         }
-        if (is_null($contentType) === false && (401 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
-            throw new \Venne\OpenAPI\Exception\RestartVerificationSessionUnauthorizedException($serializer->deserialize($body, 'Venne\OpenAPI\Model\HttpErrorBody', 'json'), $response);
+        if ($contentType !== null && (401 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
+            throw new \Venne\OpenAPI\Exception\RestartVerificationSessionUnauthorizedException($this->deserializeResponse($serializer, $body, 'Venne\OpenAPI\Model\HttpErrorBody', 'json'), $response);
         }
-        if (is_null($contentType) === false && (403 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
-            throw new \Venne\OpenAPI\Exception\RestartVerificationSessionForbiddenException($serializer->deserialize($body, 'Venne\OpenAPI\Model\HttpErrorBody', 'json'), $response);
+        if ($contentType !== null && (403 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
+            throw new \Venne\OpenAPI\Exception\RestartVerificationSessionForbiddenException($this->deserializeResponse($serializer, $body, 'Venne\OpenAPI\Model\HttpErrorBody', 'json'), $response);
         }
-        if (is_null($contentType) === false && (404 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
-            throw new \Venne\OpenAPI\Exception\RestartVerificationSessionNotFoundException($serializer->deserialize($body, 'Venne\OpenAPI\Model\HttpErrorBody', 'json'), $response);
+        if ($contentType !== null && (404 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
+            throw new \Venne\OpenAPI\Exception\RestartVerificationSessionNotFoundException($this->deserializeResponse($serializer, $body, 'Venne\OpenAPI\Model\HttpErrorBody', 'json'), $response);
         }
-        if (is_null($contentType) === false && (405 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
-            throw new \Venne\OpenAPI\Exception\RestartVerificationSessionMethodNotAllowedException($serializer->deserialize($body, 'Venne\OpenAPI\Model\HttpErrorBody', 'json'), $response);
+        if ($contentType !== null && (405 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
+            throw new \Venne\OpenAPI\Exception\RestartVerificationSessionMethodNotAllowedException($this->deserializeResponse($serializer, $body, 'Venne\OpenAPI\Model\HttpErrorBody', 'json'), $response);
         }
-        if (is_null($contentType) === false && (409 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
-            throw new \Venne\OpenAPI\Exception\RestartVerificationSessionConflictException($serializer->deserialize($body, 'Venne\OpenAPI\Model\HttpErrorBody', 'json'), $response);
+        if ($contentType !== null && (409 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
+            throw new \Venne\OpenAPI\Exception\RestartVerificationSessionConflictException($this->deserializeResponse($serializer, $body, 'Venne\OpenAPI\Model\HttpErrorBody', 'json'), $response);
         }
-        if (is_null($contentType) === false && (422 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
-            throw new \Venne\OpenAPI\Exception\RestartVerificationSessionUnprocessableEntityException($serializer->deserialize($body, 'Venne\OpenAPI\Model\HttpErrorBody', 'json'), $response);
+        if ($contentType !== null && (422 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
+            throw new \Venne\OpenAPI\Exception\RestartVerificationSessionUnprocessableEntityException($this->deserializeResponse($serializer, $body, 'Venne\OpenAPI\Model\HttpErrorBody', 'json'), $response);
         }
-        if (is_null($contentType) === false && (429 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
-            throw new \Venne\OpenAPI\Exception\RestartVerificationSessionTooManyRequestsException($serializer->deserialize($body, 'Venne\OpenAPI\Model\HttpErrorBody', 'json'), $response);
+        if ($contentType !== null && (429 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
+            throw new \Venne\OpenAPI\Exception\RestartVerificationSessionTooManyRequestsException($this->deserializeResponse($serializer, $body, 'Venne\OpenAPI\Model\HttpErrorBody', 'json'), $response);
         }
-        if (is_null($contentType) === false && (503 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
-            throw new \Venne\OpenAPI\Exception\RestartVerificationSessionServiceUnavailableException($serializer->deserialize($body, 'Venne\OpenAPI\Model\HttpErrorBody', 'json'), $response);
+        if ($contentType !== null && (503 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
+            throw new \Venne\OpenAPI\Exception\RestartVerificationSessionServiceUnavailableException($this->deserializeResponse($serializer, $body, 'Venne\OpenAPI\Model\HttpErrorBody', 'json'), $response);
         }
+        throw new \Venne\OpenAPI\Exception\BadResponseException($status, $body, $response);
     }
     public function getAuthenticationScopes(): array
     {
-        return ['bearerAuth'];
+        return [['bearerAuth']];
+    }
+    public function getFetchMode(): string
+    {
+        return \Jane\Component\OpenApiRuntime\Client\FetchMode::Eager->value;
+    }
+    public function getTargetClass(): ?string
+    {
+        return null;
     }
 }

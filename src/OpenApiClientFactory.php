@@ -1,22 +1,17 @@
 <?php
 namespace Venne;
 
+use Jane\Component\OpenApiRuntime\Client\Plugin\ServerUrlHttpClient;
+use Symfony\Component\HttpClient\HttpClient;
+
 final class OpenApiClientFactory
 {
     public static function make(string $baseUri, ?string $bearerToken = null): \Venne\OpenAPI\Client
     {
-        $plugins = [];
+        $headers = $bearerToken === null ? [] : ['Authorization' => 'Bearer ' . $bearerToken];
+        $http = new ServerUrlHttpClient($baseUri, HttpClient::create(['headers' => $headers]));
 
-        $uri = \Http\Discovery\Psr17FactoryDiscovery::findUriFactory()->createUri($baseUri);
-        $plugins[] = new \Http\Client\Common\Plugin\AddHostPlugin($uri, ['replace' => true]);
-        $plugins[] = new \Http\Client\Common\Plugin\BaseUriPlugin($uri, ['replace' => true]);
-
-        if ($bearerToken !== null) {
-            $plugins[] = new \Http\Client\Common\Plugin\HeaderAppendPlugin([
-                'Authorization' => 'Bearer ' . $bearerToken,
-            ]);
-        }
-
-        return \Venne\OpenAPI\Client::create(null, $plugins);
+        // Skips the spec's server URL, so base_url wins
+        return \Venne\OpenAPI\Client::create($http, applyServerPlugins: false);
     }
 }

@@ -3,4 +3,6 @@ return [
     'openapi-file' => __DIR__ . '/swagger-v2.json',
     'namespace'    => 'Venne\\OpenAPI',
     'directory'    => __DIR__ . '/src/openapi/src',
+    // Each call sends its request straight away, so errors surface at the call
+    'default-fetch-mode' => 'eager',
 ];

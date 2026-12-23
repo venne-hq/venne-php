@@ -29,50 +29,74 @@ class AdverseMediaRiskArticleNormalizer implements DenormalizerInterface, Normal
     {
         $object = new \Venne\OpenAPI\Model\AdverseMediaRiskArticle();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Venne\OpenAPI\Model\AdverseMediaRiskArticle::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('title', $data)) {
-            $object->setTitle($data['title']);
+            $object->title = $data['title'];
         }
         if (\array_key_exists('link', $data)) {
-            $object->setLink($data['link']);
+            $object->link = $data['link'];
         }
         if (\array_key_exists('source', $data)) {
-            $object->setSource($data['source']);
+            $object->source = $data['source'];
         }
         if (\array_key_exists('published_at', $data) && $data['published_at'] !== null) {
-            $object->setPublishedAt($data['published_at']);
+            $object->publishedAt = $data['published_at'];
         }
-        elseif (\array_key_exists('published_at', $data) && $data['published_at'] === null) {
-            $object->setPublishedAt(null);
+        elseif (\array_key_exists('published_at', $data)) {
+            $object->publishedAt = null;
         }
         if (\array_key_exists('snippet', $data)) {
-            $object->setSnippet($data['snippet']);
+            $object->snippet = $data['snippet'];
         }
         if (\array_key_exists('level', $data)) {
-            $object->setLevel($data['level']);
+            $object->level = $data['level'];
         }
         if (\array_key_exists('reason', $data)) {
-            $object->setReason($data['reason']);
+            $object->reason = $data['reason'];
         }
         return $object;
     }
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['title'] = $data->getTitle();
-        $dataArray['link'] = $data->getLink();
-        $dataArray['source'] = $data->getSource();
-        $dataArray['published_at'] = $data->getPublishedAt();
-        $dataArray['snippet'] = $data->getSnippet();
-        $dataArray['level'] = $data->getLevel();
-        $dataArray['reason'] = $data->getReason();
+        if (!array_key_exists('title', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Venne\OpenAPI\Model\AdverseMediaRiskArticle::class, 'title');
+        }
+        $dataArray['title'] = $data->title;
+        if (!array_key_exists('link', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Venne\OpenAPI\Model\AdverseMediaRiskArticle::class, 'link');
+        }
+        $dataArray['link'] = $data->link;
+        if (!array_key_exists('source', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Venne\OpenAPI\Model\AdverseMediaRiskArticle::class, 'source');
+        }
+        $dataArray['source'] = $data->source;
+        if (!array_key_exists('publishedAt', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Venne\OpenAPI\Model\AdverseMediaRiskArticle::class, 'publishedAt');
+        }
+        $dataArray['published_at'] = $data->publishedAt;
+        if (!array_key_exists('snippet', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Venne\OpenAPI\Model\AdverseMediaRiskArticle::class, 'snippet');
+        }
+        $dataArray['snippet'] = $data->snippet;
+        if (!array_key_exists('level', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Venne\OpenAPI\Model\AdverseMediaRiskArticle::class, 'level');
+        }
+        $dataArray['level'] = $data->level;
+        if (!array_key_exists('reason', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Venne\OpenAPI\Model\AdverseMediaRiskArticle::class, 'reason');
+        }
+        $dataArray['reason'] = $data->reason;
         return $dataArray;
     }
     public function getSupportedTypes(?string $format = null): array

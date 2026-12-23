@@ -29,36 +29,42 @@ class RiskCheckEnrichmentReportsNormalizer implements DenormalizerInterface, Nor
     {
         $object = new \Venne\OpenAPI\Model\RiskCheckEnrichmentReports();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Venne\OpenAPI\Model\RiskCheckEnrichmentReports::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('official_records', $data)) {
-            $object->setOfficialRecords($this->denormalizer->denormalize($data['official_records'], \Venne\OpenAPI\Model\RiskCheckOfficialRecordsReport::class, 'json', $context));
+            $object->officialRecords = $this->denormalizer->denormalize($data['official_records'], \Venne\OpenAPI\Model\RiskCheckOfficialRecordsReport::class, 'json', $context);
         }
         if (\array_key_exists('aml', $data)) {
-            $object->setAml($this->denormalizer->denormalize($data['aml'], \Venne\OpenAPI\Model\RiskCheckAmlReport::class, 'json', $context));
+            $object->aml = $this->denormalizer->denormalize($data['aml'], \Venne\OpenAPI\Model\RiskCheckAmlReport::class, 'json', $context);
         }
         if (\array_key_exists('adverse_media', $data)) {
-            $object->setAdverseMedia($this->denormalizer->denormalize($data['adverse_media'], \Venne\OpenAPI\Model\RiskCheckAdverseMediaReport::class, 'json', $context));
+            $object->adverseMedia = $this->denormalizer->denormalize($data['adverse_media'], \Venne\OpenAPI\Model\RiskCheckAdverseMediaReport::class, 'json', $context);
         }
         return $object;
     }
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if ($data->isInitialized('officialRecords') && null !== $data->getOfficialRecords()) {
-            $dataArray['official_records'] = $data->getOfficialRecords() === null ? null : new \Venne\OpenAPI\Runtime\JsonObject($this->normalizer->normalize($data->getOfficialRecords(), 'json', $context));
+        if (array_key_exists('officialRecords', get_object_vars($data)) && null !== ($data->officialRecords ?? null)) {
+            $normalized = $this->normalizer->normalize($data->officialRecords, 'json', $context);
+            $dataArray['official_records'] = \is_iterable($normalized) ? new \Venne\OpenAPI\Runtime\JsonObject($normalized) : $normalized;
         }
-        if ($data->isInitialized('aml') && null !== $data->getAml()) {
-            $dataArray['aml'] = $data->getAml() === null ? null : new \Venne\OpenAPI\Runtime\JsonObject($this->normalizer->normalize($data->getAml(), 'json', $context));
+        if (array_key_exists('aml', get_object_vars($data)) && null !== ($data->aml ?? null)) {
+            $normalized_1 = $this->normalizer->normalize($data->aml, 'json', $context);
+            $dataArray['aml'] = \is_iterable($normalized_1) ? new \Venne\OpenAPI\Runtime\JsonObject($normalized_1) : $normalized_1;
         }
-        if ($data->isInitialized('adverseMedia') && null !== $data->getAdverseMedia()) {
-            $dataArray['adverse_media'] = $data->getAdverseMedia() === null ? null : new \Venne\OpenAPI\Runtime\JsonObject($this->normalizer->normalize($data->getAdverseMedia(), 'json', $context));
+        if (array_key_exists('adverseMedia', get_object_vars($data)) && null !== ($data->adverseMedia ?? null)) {
+            $normalized_2 = $this->normalizer->normalize($data->adverseMedia, 'json', $context);
+            $dataArray['adverse_media'] = \is_iterable($normalized_2) ? new \Venne\OpenAPI\Runtime\JsonObject($normalized_2) : $normalized_2;
         }
         return $dataArray;
     }

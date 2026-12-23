@@ -29,42 +29,62 @@ class SessionSupportingDocumentNormalizer implements DenormalizerInterface, Norm
     {
         $object = new \Venne\OpenAPI\Model\SessionSupportingDocument();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Venne\OpenAPI\Model\SessionSupportingDocument::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('state', $data)) {
-            $object->setState($data['state']);
+            $object->state = $data['state'];
         }
         if (\array_key_exists('submitted_at', $data)) {
-            $object->setSubmittedAt($data['submitted_at']);
+            $object->submittedAt = $data['submitted_at'];
         }
         if (\array_key_exists('file', $data) && $data['file'] !== null) {
-            $object->setFile($data['file']);
+            $object->file = $data['file'];
         }
-        elseif (\array_key_exists('file', $data) && $data['file'] === null) {
-            $object->setFile(null);
+        elseif (\array_key_exists('file', $data)) {
+            $object->file = null;
         }
         if (\array_key_exists('document', $data)) {
-            $object->setDocument($this->denormalizer->denormalize($data['document'], \Venne\OpenAPI\Model\SessionSupportingDocumentDetails::class, 'json', $context));
+            $object->document = $this->denormalizer->denormalize($data['document'], \Venne\OpenAPI\Model\SessionSupportingDocumentDetails::class, 'json', $context);
         }
         if (\array_key_exists('checks', $data)) {
-            $object->setChecks($this->denormalizer->denormalize($data['checks'], \Venne\OpenAPI\Model\SupportingDocumentChecks::class, 'json', $context));
+            $object->checks = $this->denormalizer->denormalize($data['checks'], \Venne\OpenAPI\Model\SupportingDocumentChecks::class, 'json', $context);
         }
         return $object;
     }
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['state'] = $data->getState();
-        $dataArray['submitted_at'] = $data->getSubmittedAt();
-        $dataArray['file'] = $data->getFile();
-        $dataArray['document'] = $data->getDocument() === null ? null : new \Venne\OpenAPI\Runtime\JsonObject($this->normalizer->normalize($data->getDocument(), 'json', $context));
-        $dataArray['checks'] = $data->getChecks() === null ? null : new \Venne\OpenAPI\Runtime\JsonObject($this->normalizer->normalize($data->getChecks(), 'json', $context));
+        if (!array_key_exists('state', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Venne\OpenAPI\Model\SessionSupportingDocument::class, 'state');
+        }
+        $dataArray['state'] = $data->state;
+        if (!array_key_exists('submittedAt', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Venne\OpenAPI\Model\SessionSupportingDocument::class, 'submittedAt');
+        }
+        $dataArray['submitted_at'] = $data->submittedAt;
+        if (!array_key_exists('file', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Venne\OpenAPI\Model\SessionSupportingDocument::class, 'file');
+        }
+        $dataArray['file'] = $data->file;
+        if (!array_key_exists('document', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Venne\OpenAPI\Model\SessionSupportingDocument::class, 'document');
+        }
+        $normalized = $data->document === null ? null : $this->normalizer->normalize($data->document, 'json', $context);
+        $dataArray['document'] = \is_iterable($normalized) ? new \Venne\OpenAPI\Runtime\JsonObject($normalized) : $normalized;
+        if (!array_key_exists('checks', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Venne\OpenAPI\Model\SessionSupportingDocument::class, 'checks');
+        }
+        $normalized_1 = $data->checks === null ? null : $this->normalizer->normalize($data->checks, 'json', $context);
+        $dataArray['checks'] = \is_iterable($normalized_1) ? new \Venne\OpenAPI\Runtime\JsonObject($normalized_1) : $normalized_1;
         return $dataArray;
     }
     public function getSupportedTypes(?string $format = null): array

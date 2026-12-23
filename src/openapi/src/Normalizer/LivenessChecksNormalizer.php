@@ -29,36 +29,42 @@ class LivenessChecksNormalizer implements DenormalizerInterface, NormalizerInter
     {
         $object = new \Venne\OpenAPI\Model\LivenessChecks();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Venne\OpenAPI\Model\LivenessChecks::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('live_person', $data)) {
-            $object->setLivePerson($this->denormalizer->denormalize($data['live_person'], \Venne\OpenAPI\Model\SessionCheck::class, 'json', $context));
+            $object->livePerson = $this->denormalizer->denormalize($data['live_person'], \Venne\OpenAPI\Model\SessionCheck::class, 'json', $context);
         }
         if (\array_key_exists('face_match', $data)) {
-            $object->setFaceMatch($this->denormalizer->denormalize($data['face_match'], \Venne\OpenAPI\Model\SessionCheck::class, 'json', $context));
+            $object->faceMatch = $this->denormalizer->denormalize($data['face_match'], \Venne\OpenAPI\Model\SessionCheck::class, 'json', $context);
         }
         if (\array_key_exists('not_the_person', $data)) {
-            $object->setNotThePerson($this->denormalizer->denormalize($data['not_the_person'], \Venne\OpenAPI\Model\SessionCheck::class, 'json', $context));
+            $object->notThePerson = $this->denormalizer->denormalize($data['not_the_person'], \Venne\OpenAPI\Model\SessionCheck::class, 'json', $context);
         }
         return $object;
     }
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if ($data->isInitialized('livePerson') && null !== $data->getLivePerson()) {
-            $dataArray['live_person'] = $data->getLivePerson() === null ? null : new \Venne\OpenAPI\Runtime\JsonObject($this->normalizer->normalize($data->getLivePerson(), 'json', $context));
+        if (array_key_exists('livePerson', get_object_vars($data)) && null !== ($data->livePerson ?? null)) {
+            $normalized = $this->normalizer->normalize($data->livePerson, 'json', $context);
+            $dataArray['live_person'] = \is_iterable($normalized) ? new \Venne\OpenAPI\Runtime\JsonObject($normalized) : $normalized;
         }
-        if ($data->isInitialized('faceMatch') && null !== $data->getFaceMatch()) {
-            $dataArray['face_match'] = $data->getFaceMatch() === null ? null : new \Venne\OpenAPI\Runtime\JsonObject($this->normalizer->normalize($data->getFaceMatch(), 'json', $context));
+        if (array_key_exists('faceMatch', get_object_vars($data)) && null !== ($data->faceMatch ?? null)) {
+            $normalized_1 = $this->normalizer->normalize($data->faceMatch, 'json', $context);
+            $dataArray['face_match'] = \is_iterable($normalized_1) ? new \Venne\OpenAPI\Runtime\JsonObject($normalized_1) : $normalized_1;
         }
-        if ($data->isInitialized('notThePerson') && null !== $data->getNotThePerson()) {
-            $dataArray['not_the_person'] = $data->getNotThePerson() === null ? null : new \Venne\OpenAPI\Runtime\JsonObject($this->normalizer->normalize($data->getNotThePerson(), 'json', $context));
+        if (array_key_exists('notThePerson', get_object_vars($data)) && null !== ($data->notThePerson ?? null)) {
+            $normalized_2 = $this->normalizer->normalize($data->notThePerson, 'json', $context);
+            $dataArray['not_the_person'] = \is_iterable($normalized_2) ? new \Venne\OpenAPI\Runtime\JsonObject($normalized_2) : $normalized_2;
         }
         return $dataArray;
     }

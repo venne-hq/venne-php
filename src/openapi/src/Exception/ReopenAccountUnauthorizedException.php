@@ -4,25 +4,24 @@ namespace Venne\OpenAPI\Exception;
 
 class ReopenAccountUnauthorizedException extends UnauthorizedException
 {
-    /**
-     * @var \Venne\OpenAPI\Model\HttpErrorBody
-     */
-    private $httpErrorBody;
-    /**
-     * @var \Psr\Http\Message\ResponseInterface
-     */
-    private $response;
-    public function __construct(\Venne\OpenAPI\Model\HttpErrorBody $httpErrorBody, \Psr\Http\Message\ResponseInterface $response)
+    public function __construct(
+        /**
+         * @var \Venne\OpenAPI\Model\HttpErrorBody
+         */
+        private readonly \Venne\OpenAPI\Model\HttpErrorBody $httpErrorBody,
+        /**
+         * @var \Symfony\Contracts\HttpClient\ResponseInterface
+         */
+        private readonly \Symfony\Contracts\HttpClient\ResponseInterface $response
+    )
     {
         parent::__construct('Missing, invalid or expired access token');
-        $this->httpErrorBody = $httpErrorBody;
-        $this->response = $response;
     }
     public function getHttpErrorBody(): \Venne\OpenAPI\Model\HttpErrorBody
     {
         return $this->httpErrorBody;
     }
-    public function getResponse(): \Psr\Http\Message\ResponseInterface
+    public function getResponse(): \Symfony\Contracts\HttpClient\ResponseInterface
     {
         return $this->response;
     }

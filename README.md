@@ -23,20 +23,22 @@ The client fetches and caches its access token automatically, refreshing it 5 mi
 
 ## Examples
 
+Requests and responses are plain objects with public properties.
+
 ### Accounts
 
 ```php
 use Venne\OpenAPI\Model\CreateAccountRequest;
 
-$account = $venne->accounts->create(
-    (new CreateAccountRequest())
-        ->setFirstName('Jane')
-        ->setLastName('Doe')
-        ->setDateOfBirth('1990-04-12')
-        ->setEmail('jane.doe@example.com')
-);
+$request = new CreateAccountRequest();
+$request->firstName = 'Jane';
+$request->lastName = 'Doe';
+$request->dateOfBirth = '1990-04-12';
+$request->email = 'jane.doe@example.com';
 
-echo $account->getId(); // acc_…
+$account = $venne->accounts->create($request);
+
+echo $account->id; // acc_…
 ```
 
 ### Risk checks
@@ -44,50 +46,39 @@ echo $account->getId(); // acc_…
 ```php
 use Venne\OpenAPI\Model\CheckRiskRequest;
 
-$check = $venne->risk->checks->create(
-    (new CheckRiskRequest())
-        ->setFirstName('Jane')
-        ->setLastName('Doe')
-        ->setDateOfBirth('1990-04-12')
-        ->setEmail('jane.doe@example.com')
-);
+$request = new CheckRiskRequest();
+$request->accountId = $account->id;
 
-echo $check->getRecommendation(); // CLEAR | REVIEW | REJECT
+$check = $venne->risk->checks->create($request);
+
+echo $check->recommendation; // CLEAR, REVIEW or REJECT
 ```
 
-Retrieve, list, share, report, or erase a check:
+Retrieve, list or share a check:
 
 ```php
-$check  = $venne->risk->checks->get($id);
-$page   = $venne->risk->checks->list();
-$link   = $venne->risk->checks->share($id, (new ShareRiskCheckRequest())->setExpiresIn(300));
-        $venne->risk->checks->report($id);
-        $venne->risk->checks->erase($id);
+use Venne\OpenAPI\Model\ShareRiskCheckRequest;
+
+$check = $venne->risk->checks->get($id);
+$page  = $venne->risk->checks->list(['limit' => 20]);
+
+$share = new ShareRiskCheckRequest();
+$share->expiresIn = 300;
+$link = $venne->risk->checks->share($id, $share);
 ```
 
-### Risk check batches
+### Verification sessions
 
 ```php
-$batch = $venne->risk->checkBatches->create(...);
-$items = $venne->risk->checkBatches->listItems($batchId);
-```
+use Venne\OpenAPI\Model\CreateSessionRequest;
 
-### Verify digital ID
+$request = new CreateSessionRequest();
+$request->flowId = 'flow_…';
+$request->email = 'jane.doe@example.com';
 
-```php
-use Venne\OpenAPI\Model\DigitalIdRequest;
+$session = $venne->verify->sessions->create($request);
 
-$result = $venne->verify->digitalId(
-    (new DigitalIdRequest())
-        ->setShareCode('ABC123456')
-        ->setDateOfBirth('1990-04-12')
-);
-```
-
-### Artefacts
-
-```php
-$artefact = $venne->artefacts->get($artefactKey);
+echo $session->url; // send the person here
 ```
 
 ### Alerts
@@ -100,42 +91,24 @@ $alert  = $venne->alerts->get($id);
 ### Postcodes
 
 ```php
-$addresses = $venne->postcodes->search('SW1A 2AA');
+$addresses = $venne->postcodes->get('SW1A 2AA');
 ```
 
 ## Errors
 
-Non-2xx responses throw `\Venne\VenneApiError`:
+An error response from the API throws a `\Venne\OpenAPI\Exception\ApiException`. Each status has its own class, such as `\Venne\OpenAPI\Exception\NotFoundException`.
 
 ```php
+use Venne\OpenAPI\Exception\ApiException;
+use Venne\OpenAPI\Exception\NotFoundException;
+
 try {
     $check = $venne->risk->checks->get($id);
-} catch (\Venne\VenneApiError $e) {
-    echo $e->statusCode;    // e.g. 404
-    echo $e->getMessage();  // the API's message
-    var_dump($e->responseBody); // the full parsed response body
+} catch (NotFoundException $e) {
+    // no risk check with that ID
+} catch (ApiException $e) {
+    echo $e->getMessage();
 }
 ```
 
-Individual endpoints also throw typed Jane exceptions (e.g. `\Venne\OpenAPI\Exception\GetRiskCheckNotFoundException`) which you can catch specifically.
-
-## Local testing with `base_url`
-
-Point the client at a local server:
-
-```php
-$venne = new \Venne\VenneApiClient([
-    'client_id'     => 'sandbox-id',
-    'client_secret' => 'sandbox-secret',
-    'base_url'      => 'https://localhost:3000/api/v2',
-]);
-```
-
-The local server typically uses a self-signed certificate from [mkcert](https://github.com/FiloSottile/mkcert). Tell PHP to trust it:
-
-```bash
-php -dcurl.cainfo=$(mkcert -CAROOT)/rootCA.pem \
-    -dopenssl.cafile=$(mkcert -CAROOT)/rootCA.pem \
-    your-script.php
-```
-
+A client ID or secret key that isn't valid throws `\Venne\VenneApiError`, with the API's `statusCode`, message and `responseBody`.

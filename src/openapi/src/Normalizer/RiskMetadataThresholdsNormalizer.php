@@ -29,12 +29,15 @@ class RiskMetadataThresholdsNormalizer implements DenormalizerInterface, Normali
     {
         $object = new \Venne\OpenAPI\Model\RiskMetadataThresholds();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Venne\OpenAPI\Model\RiskMetadataThresholds::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('aml', $data) && \is_int($data['aml'])) {
@@ -44,11 +47,11 @@ class RiskMetadataThresholdsNormalizer implements DenormalizerInterface, Normali
             $data['online_footprint'] = (float) $data['online_footprint'];
         }
         if (\array_key_exists('aml', $data)) {
-            $object->setAml($data['aml']);
+            $object->aml = $data['aml'];
             unset($data['aml']);
         }
         if (\array_key_exists('online_footprint', $data)) {
-            $object->setOnlineFootprint($data['online_footprint']);
+            $object->onlineFootprint = $data['online_footprint'];
             unset($data['online_footprint']);
         }
         foreach ($data as $key => $value) {
@@ -61,8 +64,14 @@ class RiskMetadataThresholdsNormalizer implements DenormalizerInterface, Normali
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['aml'] = $data->getAml();
-        $dataArray['online_footprint'] = $data->getOnlineFootprint();
+        if (!array_key_exists('aml', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Venne\OpenAPI\Model\RiskMetadataThresholds::class, 'aml');
+        }
+        $dataArray['aml'] = $data->aml;
+        if (!array_key_exists('onlineFootprint', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Venne\OpenAPI\Model\RiskMetadataThresholds::class, 'onlineFootprint');
+        }
+        $dataArray['online_footprint'] = $data->onlineFootprint;
         foreach ($data->additionalPropertyEntries() as $key => $value) {
             if (preg_match('/.*/', (string) $key)) {
                 $dataArray[$key] = $value;

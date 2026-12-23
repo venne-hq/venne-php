@@ -11,67 +11,63 @@ final class Alerts
     }
 
     /**
+     * List alerts
+     *
      * Lists your alerts, newest first.
-     *
      * Only monitored accounts get `AML` alerts. Every account can get `FRAUD` alerts.
-     *
      * Each alert keeps the match as it was when the alert was raised. Only `status` and `reviewed_at` change, when you review it.
-     *
      * Leaves out reviewed alerts unless you set `status`. To check whether an account has an alert to review, send `account_id` and `limit=1`.
-     *
      * Returns a dictionary with a `data` property that contains up to `limit` alerts. To get the next page, send `next_cursor` as `cursor`. See [Pagination](/pagination).
-     *
      * ### Sandbox
-     *
      * Alerts aren't raised on their own in sandbox. [Trigger one from the dashboard](/sandbox#alerts).
      * @param array{
      *    "account_id"?: string, //The ID of an account, prefixed with `acc_`. Only its alerts are returned.
      *    "source"?: string, //Only return alerts from this `source`.
      *    "status"?: string, //Which alerts to return. Defaults to `NEW`.
-     *    "limit"?: float, //A limit on the number of alerts to return, between 1 and 100. Defaults to 10.
+     *    "limit"?: int|float, //A limit on the number of alerts to return, between 1 and 100. Defaults to 10.
      *    "cursor"?: string, //The `next_cursor` from the page before. Leave it out for the first page.
      * } $queryParameters
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
      * @throws \Venne\OpenAPI\Exception\ListAlertsUnauthorizedException
      * @throws \Venne\OpenAPI\Exception\ListAlertsForbiddenException
      * @throws \Venne\OpenAPI\Exception\ListAlertsUnprocessableEntityException
      * @throws \Venne\OpenAPI\Exception\ListAlertsTooManyRequestsException
      * @throws \Venne\OpenAPI\Exception\ListAlertsServiceUnavailableException
+     * @throws \Venne\OpenAPI\Exception\BadResponseException
      *
-     * @return ($fetch is 'object' ? null|\Venne\OpenAPI\Model\ListAlertsResponse : \Psr\Http\Message\ResponseInterface)
+     * @return \Venne\OpenAPI\Model\ListAlertsResponse
      */
-    public function list(array $queryParameters = [], string $fetch = \Venne\OpenAPI\Client::FETCH_OBJECT)
+    public function list(array $queryParameters = [])
     {
-        return ($this->client)()->listAlerts($queryParameters, $fetch);
+        return ($this->client)()->listAlerts($queryParameters);
     }
 
     /**
-     * Retrieves an alert.
+     * Retrieve an alert
      *
+     * Retrieves an alert.
      * Returns the alert. An alert is deleted when its account is erased. A `FRAUD` alert is also deleted when the person it matched is unblocked.
      * @param string $id The ID of the alert, prefixed with `alr_`.
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
      * @throws \Venne\OpenAPI\Exception\GetAlertUnauthorizedException
      * @throws \Venne\OpenAPI\Exception\GetAlertForbiddenException
      * @throws \Venne\OpenAPI\Exception\GetAlertNotFoundException
      * @throws \Venne\OpenAPI\Exception\GetAlertTooManyRequestsException
      * @throws \Venne\OpenAPI\Exception\GetAlertServiceUnavailableException
+     * @throws \Venne\OpenAPI\Exception\BadResponseException
      *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
+     * @return \Venne\OpenAPI\Model\AmlAlertResponse|\Venne\OpenAPI\Model\FraudAlertResponse
      */
-    public function get(string $id, string $fetch = \Venne\OpenAPI\Client::FETCH_OBJECT)
+    public function get(string $id)
     {
-        return ($this->client)()->getAlert($id, $fetch);
+        return ($this->client)()->getAlert($id);
     }
 
     /**
+     * Review an alert
+     *
      * Marks an alert as reviewed.
-     *
      * A review can't be undone, and doesn't change monitoring on the account. Reviewing it again returns it unchanged.
-     *
      * Returns the reviewed alert.
      * @param string $id The ID of the alert, prefixed with `alr_`.
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
      * @throws \Venne\OpenAPI\Exception\ReviewAlertUnauthorizedException
      * @throws \Venne\OpenAPI\Exception\ReviewAlertForbiddenException
      * @throws \Venne\OpenAPI\Exception\ReviewAlertNotFoundException
@@ -79,11 +75,12 @@ final class Alerts
      * @throws \Venne\OpenAPI\Exception\ReviewAlertUnprocessableEntityException
      * @throws \Venne\OpenAPI\Exception\ReviewAlertTooManyRequestsException
      * @throws \Venne\OpenAPI\Exception\ReviewAlertServiceUnavailableException
+     * @throws \Venne\OpenAPI\Exception\BadResponseException
      *
-     * @return ($fetch is 'object' ? null : \Psr\Http\Message\ResponseInterface)
+     * @return \Venne\OpenAPI\Model\AmlAlertResponse|\Venne\OpenAPI\Model\FraudAlertResponse
      */
-    public function review(string $id, string $fetch = \Venne\OpenAPI\Client::FETCH_OBJECT)
+    public function review(string $id)
     {
-        return ($this->client)()->reviewAlert($id, $fetch);
+        return ($this->client)()->reviewAlert($id);
     }
 }

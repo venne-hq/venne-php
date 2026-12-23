@@ -11,53 +11,49 @@ final class Artefacts
     }
 
     /**
+     * Upload an artefact
+     *
      * Uploads a file, so you can send its ID in other requests.
-     *
      * Send the `file` and its `purpose` as `multipart/form-data`. The file is checked as it's uploaded. A file that can't be used fails here, not in a later request.
-     *
      * Returns the artefact.
-     *
      * ### Expiry
-     *
      * An artefact is deleted 24 hours after it's created, unless an account keeps it.
      * @param \Venne\OpenAPI\Model\ArtefactsPostBody $requestBody
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
      * @throws \Venne\OpenAPI\Exception\UploadArtefactUnauthorizedException
      * @throws \Venne\OpenAPI\Exception\UploadArtefactForbiddenException
      * @throws \Venne\OpenAPI\Exception\UploadArtefactMethodNotAllowedException
      * @throws \Venne\OpenAPI\Exception\UploadArtefactUnprocessableEntityException
      * @throws \Venne\OpenAPI\Exception\UploadArtefactTooManyRequestsException
      * @throws \Venne\OpenAPI\Exception\UploadArtefactServiceUnavailableException
+     * @throws \Venne\OpenAPI\Exception\BadResponseException
      *
-     * @return ($fetch is 'object' ? null|\Venne\OpenAPI\Model\ArtefactResponse : \Psr\Http\Message\ResponseInterface)
+     * @return \Venne\OpenAPI\Model\ArtefactResponse
      */
-    public function upload(\Venne\OpenAPI\Model\ArtefactsPostBody $requestBody, string $fetch = \Venne\OpenAPI\Client::FETCH_OBJECT)
+    public function upload(\Venne\OpenAPI\Model\ArtefactsPostBody $requestBody)
     {
-        return ($this->client)()->uploadArtefact($requestBody, $fetch);
+        return ($this->client)()->uploadArtefact($requestBody);
     }
 
     /**
+     * Retrieve an artefact
+     *
      * Retrieves an artefact.
-     *
      * A file a verification returned has a `download_url`, which works for 30 minutes. Retrieve the artefact again for a new one. A file you uploaded can't be downloaded.
-     *
      * Returns the artefact.
-     *
      * ### Expiry
-     *
      * An artefact is deleted 24 hours after it's created, unless an account keeps it. `expires_at` says when, and is `null` while an account keeps it.
      * @param string $id The ID of the artefact, prefixed with `art_`.
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
      * @throws \Venne\OpenAPI\Exception\GetArtefactUnauthorizedException
      * @throws \Venne\OpenAPI\Exception\GetArtefactForbiddenException
      * @throws \Venne\OpenAPI\Exception\GetArtefactNotFoundException
      * @throws \Venne\OpenAPI\Exception\GetArtefactTooManyRequestsException
      * @throws \Venne\OpenAPI\Exception\GetArtefactServiceUnavailableException
+     * @throws \Venne\OpenAPI\Exception\BadResponseException
      *
-     * @return ($fetch is 'object' ? null|\Venne\OpenAPI\Model\ArtefactResponse : \Psr\Http\Message\ResponseInterface)
+     * @return \Venne\OpenAPI\Model\ArtefactResponse
      */
-    public function get(string $id, string $fetch = \Venne\OpenAPI\Client::FETCH_OBJECT)
+    public function get(string $id)
     {
-        return ($this->client)()->getArtefact($id, $fetch);
+        return ($this->client)()->getArtefact($id);
     }
 }

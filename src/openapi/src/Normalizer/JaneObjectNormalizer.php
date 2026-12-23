@@ -32,8 +32,6 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
         
         \Venne\OpenAPI\Model\SessionPersonDetails::class => \Venne\OpenAPI\Normalizer\SessionPersonDetailsNormalizer::class,
         
-        \Venne\OpenAPI\Model\SessionPersonDetailsAddress::class => \Venne\OpenAPI\Normalizer\SessionPersonDetailsAddressNormalizer::class,
-        
         \Venne\OpenAPI\Model\RetrieveSessionRedirectUrls::class => \Venne\OpenAPI\Normalizer\RetrieveSessionRedirectUrlsNormalizer::class,
         
         \Venne\OpenAPI\Model\SessionCertifiedDetails::class => \Venne\OpenAPI\Normalizer\SessionCertifiedDetailsNormalizer::class,
@@ -41,10 +39,6 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
         \Venne\OpenAPI\Model\ContactDetail::class => \Venne\OpenAPI\Normalizer\ContactDetailNormalizer::class,
         
         \Venne\OpenAPI\Model\ContactStep::class => \Venne\OpenAPI\Normalizer\ContactStepNormalizer::class,
-        
-        \Venne\OpenAPI\Model\ContactStepEmail::class => \Venne\OpenAPI\Normalizer\ContactStepEmailNormalizer::class,
-        
-        \Venne\OpenAPI\Model\ContactStepPhone::class => \Venne\OpenAPI\Normalizer\ContactStepPhoneNormalizer::class,
         
         \Venne\OpenAPI\Model\DocumentFiles::class => \Venne\OpenAPI\Normalizer\DocumentFilesNormalizer::class,
         
@@ -77,10 +71,6 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
         \Venne\OpenAPI\Model\EvisaWorkConditions::class => \Venne\OpenAPI\Normalizer\EvisaWorkConditionsNormalizer::class,
         
         \Venne\OpenAPI\Model\DigitalIdDocument::class => \Venne\OpenAPI\Normalizer\DigitalIdDocumentNormalizer::class,
-        
-        \Venne\OpenAPI\Model\DigitalIdDocumentAddress::class => \Venne\OpenAPI\Normalizer\DigitalIdDocumentAddressNormalizer::class,
-        
-        \Venne\OpenAPI\Model\DigitalIdDocumentWorkConditions::class => \Venne\OpenAPI\Normalizer\DigitalIdDocumentWorkConditionsNormalizer::class,
         
         \Venne\OpenAPI\Model\RecordFoundCheck::class => \Venne\OpenAPI\Normalizer\RecordFoundCheckNormalizer::class,
         
@@ -118,15 +108,9 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
         
         \Venne\OpenAPI\Model\SessionRisk::class => \Venne\OpenAPI\Normalizer\SessionRiskNormalizer::class,
         
-        \Venne\OpenAPI\Model\SessionRiskAml::class => \Venne\OpenAPI\Normalizer\SessionRiskAmlNormalizer::class,
-        
-        \Venne\OpenAPI\Model\SessionRiskOnlineFootprint::class => \Venne\OpenAPI\Normalizer\SessionRiskOnlineFootprintNormalizer::class,
-        
         \Venne\OpenAPI\Model\RefereeSession::class => \Venne\OpenAPI\Normalizer\RefereeSessionNormalizer::class,
         
         \Venne\OpenAPI\Model\RefereeStep::class => \Venne\OpenAPI\Normalizer\RefereeStepNormalizer::class,
-        
-        \Venne\OpenAPI\Model\RefereeStepReferee::class => \Venne\OpenAPI\Normalizer\RefereeStepRefereeNormalizer::class,
         
         \Venne\OpenAPI\Model\OfficialRecordsStepCheck::class => \Venne\OpenAPI\Normalizer\OfficialRecordsStepCheckNormalizer::class,
         
@@ -135,8 +119,6 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
         \Venne\OpenAPI\Model\OfficialRecordsStep::class => \Venne\OpenAPI\Normalizer\OfficialRecordsStepNormalizer::class,
         
         \Venne\OpenAPI\Model\SessionSupportingDocumentDetails::class => \Venne\OpenAPI\Normalizer\SessionSupportingDocumentDetailsNormalizer::class,
-        
-        \Venne\OpenAPI\Model\SessionSupportingDocumentDetailsAddress::class => \Venne\OpenAPI\Normalizer\SessionSupportingDocumentDetailsAddressNormalizer::class,
         
         \Venne\OpenAPI\Model\DocumentFieldsCheck::class => \Venne\OpenAPI\Normalizer\DocumentFieldsCheckNormalizer::class,
         
@@ -148,15 +130,11 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
         
         \Venne\OpenAPI\Model\DigitalIdAddressStep::class => \Venne\OpenAPI\Normalizer\DigitalIdAddressStepNormalizer::class,
         
-        \Venne\OpenAPI\Model\DigitalIdAddressStepAddress::class => \Venne\OpenAPI\Normalizer\DigitalIdAddressStepAddressNormalizer::class,
-        
         \Venne\OpenAPI\Model\SessionChecks::class => \Venne\OpenAPI\Normalizer\SessionChecksNormalizer::class,
         
         \Venne\OpenAPI\Model\SessionAuditEntry::class => \Venne\OpenAPI\Normalizer\SessionAuditEntryNormalizer::class,
         
         \Venne\OpenAPI\Model\RetrieveSessionResponse::class => \Venne\OpenAPI\Normalizer\RetrieveSessionResponseNormalizer::class,
-        
-        \Venne\OpenAPI\Model\RetrieveSessionResponseCertifiedDetails::class => \Venne\OpenAPI\Normalizer\RetrieveSessionResponseCertifiedDetailsNormalizer::class,
         
         \Venne\OpenAPI\Model\DeletedResponse::class => \Venne\OpenAPI\Normalizer\DeletedResponseNormalizer::class,
         
@@ -176,7 +154,9 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
         
         \Venne\OpenAPI\Model\OfficialRecordsReportChecks::class => \Venne\OpenAPI\Normalizer\OfficialRecordsReportChecksNormalizer::class,
         
-        \Venne\OpenAPI\Model\OnlineFootprintChecksAnyOf::class => \Venne\OpenAPI\Normalizer\OnlineFootprintChecksAnyOfNormalizer::class,
+        \Venne\OpenAPI\Model\OnlineFootprintChecksAnyOf0::class => \Venne\OpenAPI\Normalizer\OnlineFootprintChecksAnyOf0Normalizer::class,
+        
+        \Venne\OpenAPI\Model\OnlineFootprintChecksAnyOf1::class => \Venne\OpenAPI\Normalizer\OnlineFootprintChecksAnyOf1Normalizer::class,
         
         \Venne\OpenAPI\Model\OnlineFootprintVerificationReport::class => \Venne\OpenAPI\Normalizer\OnlineFootprintVerificationReportNormalizer::class,
         
@@ -195,8 +175,6 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
         \Venne\OpenAPI\Model\RiskMetadataThresholds::class => \Venne\OpenAPI\Normalizer\RiskMetadataThresholdsNormalizer::class,
         
         \Venne\OpenAPI\Model\GetRiskResponse::class => \Venne\OpenAPI\Normalizer\GetRiskResponseNormalizer::class,
-        
-        \Venne\OpenAPI\Model\GetRiskResponseAddress::class => \Venne\OpenAPI\Normalizer\GetRiskResponseAddressNormalizer::class,
         
         \Venne\OpenAPI\Model\ApiErrorResponse::class => \Venne\OpenAPI\Normalizer\ApiErrorResponseNormalizer::class,
         
@@ -223,10 +201,6 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
         \Venne\OpenAPI\Model\RiskCheckEnrichmentReports::class => \Venne\OpenAPI\Normalizer\RiskCheckEnrichmentReportsNormalizer::class,
         
         \Venne\OpenAPI\Model\RiskCheckResponse::class => \Venne\OpenAPI\Normalizer\RiskCheckResponseNormalizer::class,
-        
-        \Venne\OpenAPI\Model\RiskCheckResponseAddress::class => \Venne\OpenAPI\Normalizer\RiskCheckResponseAddressNormalizer::class,
-        
-        \Venne\OpenAPI\Model\RiskCheckResponseEnrichmentReports::class => \Venne\OpenAPI\Normalizer\RiskCheckResponseEnrichmentReportsNormalizer::class,
         
         \Venne\OpenAPI\Model\MonitoringParams::class => \Venne\OpenAPI\Normalizer\MonitoringParamsNormalizer::class,
         
@@ -266,15 +240,9 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
         
         \Venne\OpenAPI\Model\AccountResponse::class => \Venne\OpenAPI\Normalizer\AccountResponseNormalizer::class,
         
-        \Venne\OpenAPI\Model\AccountResponseAddress::class => \Venne\OpenAPI\Normalizer\AccountResponseAddressNormalizer::class,
-        
-        \Venne\OpenAPI\Model\AccountResponseBlockDetails::class => \Venne\OpenAPI\Normalizer\AccountResponseBlockDetailsNormalizer::class,
-        
         \Venne\OpenAPI\Model\CreateAccountRequest::class => \Venne\OpenAPI\Normalizer\CreateAccountRequestNormalizer::class,
         
         \Venne\OpenAPI\Model\UpdateAccountRequest::class => \Venne\OpenAPI\Normalizer\UpdateAccountRequestNormalizer::class,
-        
-        \Venne\OpenAPI\Model\UpdateAccountRequestAddress::class => \Venne\OpenAPI\Normalizer\UpdateAccountRequestAddressNormalizer::class,
         
         \Venne\OpenAPI\Model\ListAccountsResponse::class => \Venne\OpenAPI\Normalizer\ListAccountsResponseNormalizer::class,
         
@@ -286,6 +254,16 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
         
         \Jane\Component\JsonSchemaRuntime\Reference::class => \Venne\OpenAPI\Runtime\Normalizer\ReferenceNormalizer::class,
     ], $normalizersCache = [];
+    public function setNormalizer(NormalizerInterface $normalizer): void
+    {
+        $this->normalizer = $normalizer;
+        $this->normalizersCache = [];
+    }
+    public function setDenormalizer(DenormalizerInterface $denormalizer): void
+    {
+        $this->denormalizer = $denormalizer;
+        $this->normalizersCache = [];
+    }
     public function supportsDenormalization(mixed $data, string $type, ?string $format = null, array $context = []): bool
     {
         return array_key_exists($type, $this->normalizers);
@@ -312,9 +290,133 @@ class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface
     }
     private function initNormalizer(string $normalizerClass)
     {
-        $normalizer = new $normalizerClass();
-        $normalizer->setNormalizer($this->normalizer);
-        $normalizer->setDenormalizer($this->denormalizer);
+        $normalizer = match ($normalizerClass) {
+            \Venne\OpenAPI\Normalizer\CreateSessionResponseNormalizer::class => new \Venne\OpenAPI\Normalizer\CreateSessionResponseNormalizer(),
+            \Venne\OpenAPI\Normalizer\HttpErrorBodyNormalizer::class => new \Venne\OpenAPI\Normalizer\HttpErrorBodyNormalizer(),
+            \Venne\OpenAPI\Normalizer\AddressParamsNormalizer::class => new \Venne\OpenAPI\Normalizer\AddressParamsNormalizer(),
+            \Venne\OpenAPI\Normalizer\SessionRedirectUrlsNormalizer::class => new \Venne\OpenAPI\Normalizer\SessionRedirectUrlsNormalizer(),
+            \Venne\OpenAPI\Normalizer\CreateSessionRequestNormalizer::class => new \Venne\OpenAPI\Normalizer\CreateSessionRequestNormalizer(),
+            \Venne\OpenAPI\Normalizer\SessionAddressNormalizer::class => new \Venne\OpenAPI\Normalizer\SessionAddressNormalizer(),
+            \Venne\OpenAPI\Normalizer\SessionPersonDetailsNormalizer::class => new \Venne\OpenAPI\Normalizer\SessionPersonDetailsNormalizer(),
+            \Venne\OpenAPI\Normalizer\RetrieveSessionRedirectUrlsNormalizer::class => new \Venne\OpenAPI\Normalizer\RetrieveSessionRedirectUrlsNormalizer(),
+            \Venne\OpenAPI\Normalizer\SessionCertifiedDetailsNormalizer::class => new \Venne\OpenAPI\Normalizer\SessionCertifiedDetailsNormalizer(),
+            \Venne\OpenAPI\Normalizer\ContactDetailNormalizer::class => new \Venne\OpenAPI\Normalizer\ContactDetailNormalizer(),
+            \Venne\OpenAPI\Normalizer\ContactStepNormalizer::class => new \Venne\OpenAPI\Normalizer\ContactStepNormalizer(),
+            \Venne\OpenAPI\Normalizer\DocumentFilesNormalizer::class => new \Venne\OpenAPI\Normalizer\DocumentFilesNormalizer(),
+            \Venne\OpenAPI\Normalizer\PhotoIdDocumentNormalizer::class => new \Venne\OpenAPI\Normalizer\PhotoIdDocumentNormalizer(),
+            \Venne\OpenAPI\Normalizer\SessionCheckNormalizer::class => new \Venne\OpenAPI\Normalizer\SessionCheckNormalizer(),
+            \Venne\OpenAPI\Normalizer\IssuingCountryCheckNormalizer::class => new \Venne\OpenAPI\Normalizer\IssuingCountryCheckNormalizer(),
+            \Venne\OpenAPI\Normalizer\DocumentRecognisedCheckNormalizer::class => new \Venne\OpenAPI\Normalizer\DocumentRecognisedCheckNormalizer(),
+            \Venne\OpenAPI\Normalizer\NotSampleCheckNormalizer::class => new \Venne\OpenAPI\Normalizer\NotSampleCheckNormalizer(),
+            \Venne\OpenAPI\Normalizer\NotTamperedCheckNormalizer::class => new \Venne\OpenAPI\Normalizer\NotTamperedCheckNormalizer(),
+            \Venne\OpenAPI\Normalizer\NotExpiredCheckNormalizer::class => new \Venne\OpenAPI\Normalizer\NotExpiredCheckNormalizer(),
+            \Venne\OpenAPI\Normalizer\NameMatchCheckNormalizer::class => new \Venne\OpenAPI\Normalizer\NameMatchCheckNormalizer(),
+            \Venne\OpenAPI\Normalizer\SecurityFeaturesCheckNormalizer::class => new \Venne\OpenAPI\Normalizer\SecurityFeaturesCheckNormalizer(),
+            \Venne\OpenAPI\Normalizer\IssuerRecordCheckNormalizer::class => new \Venne\OpenAPI\Normalizer\IssuerRecordCheckNormalizer(),
+            \Venne\OpenAPI\Normalizer\PhotoIdStepChecksNormalizer::class => new \Venne\OpenAPI\Normalizer\PhotoIdStepChecksNormalizer(),
+            \Venne\OpenAPI\Normalizer\PhotoIdStepNormalizer::class => new \Venne\OpenAPI\Normalizer\PhotoIdStepNormalizer(),
+            \Venne\OpenAPI\Normalizer\DigitalIdFilesNormalizer::class => new \Venne\OpenAPI\Normalizer\DigitalIdFilesNormalizer(),
+            \Venne\OpenAPI\Normalizer\EvisaWorkConditionsNormalizer::class => new \Venne\OpenAPI\Normalizer\EvisaWorkConditionsNormalizer(),
+            \Venne\OpenAPI\Normalizer\DigitalIdDocumentNormalizer::class => new \Venne\OpenAPI\Normalizer\DigitalIdDocumentNormalizer(),
+            \Venne\OpenAPI\Normalizer\RecordFoundCheckNormalizer::class => new \Venne\OpenAPI\Normalizer\RecordFoundCheckNormalizer(),
+            \Venne\OpenAPI\Normalizer\ValidFromCheckNormalizer::class => new \Venne\OpenAPI\Normalizer\ValidFromCheckNormalizer(),
+            \Venne\OpenAPI\Normalizer\DigitalIdStepChecksNormalizer::class => new \Venne\OpenAPI\Normalizer\DigitalIdStepChecksNormalizer(),
+            \Venne\OpenAPI\Normalizer\DigitalIdStepNormalizer::class => new \Venne\OpenAPI\Normalizer\DigitalIdStepNormalizer(),
+            \Venne\OpenAPI\Normalizer\RefereeChecksNormalizer::class => new \Venne\OpenAPI\Normalizer\RefereeChecksNormalizer(),
+            \Venne\OpenAPI\Normalizer\RefereeConfirmationStepNormalizer::class => new \Venne\OpenAPI\Normalizer\RefereeConfirmationStepNormalizer(),
+            \Venne\OpenAPI\Normalizer\LivenessChecksNormalizer::class => new \Venne\OpenAPI\Normalizer\LivenessChecksNormalizer(),
+            \Venne\OpenAPI\Normalizer\LivenessStepNormalizer::class => new \Venne\OpenAPI\Normalizer\LivenessStepNormalizer(),
+            \Venne\OpenAPI\Normalizer\RefereeSessionChecksNormalizer::class => new \Venne\OpenAPI\Normalizer\RefereeSessionChecksNormalizer(),
+            \Venne\OpenAPI\Normalizer\SessionAmlDatasetNormalizer::class => new \Venne\OpenAPI\Normalizer\SessionAmlDatasetNormalizer(),
+            \Venne\OpenAPI\Normalizer\SessionAmlMatchNormalizer::class => new \Venne\OpenAPI\Normalizer\SessionAmlMatchNormalizer(),
+            \Venne\OpenAPI\Normalizer\SessionAmlCheckNormalizer::class => new \Venne\OpenAPI\Normalizer\SessionAmlCheckNormalizer(),
+            \Venne\OpenAPI\Normalizer\SessionAmlChecksNormalizer::class => new \Venne\OpenAPI\Normalizer\SessionAmlChecksNormalizer(),
+            \Venne\OpenAPI\Normalizer\SessionAmlReportNormalizer::class => new \Venne\OpenAPI\Normalizer\SessionAmlReportNormalizer(),
+            \Venne\OpenAPI\Normalizer\SessionOnlineFootprintCheckNormalizer::class => new \Venne\OpenAPI\Normalizer\SessionOnlineFootprintCheckNormalizer(),
+            \Venne\OpenAPI\Normalizer\SessionOnlineFootprintChecksNormalizer::class => new \Venne\OpenAPI\Normalizer\SessionOnlineFootprintChecksNormalizer(),
+            \Venne\OpenAPI\Normalizer\SessionOnlineFootprintReportNormalizer::class => new \Venne\OpenAPI\Normalizer\SessionOnlineFootprintReportNormalizer(),
+            \Venne\OpenAPI\Normalizer\SessionRiskNormalizer::class => new \Venne\OpenAPI\Normalizer\SessionRiskNormalizer(),
+            \Venne\OpenAPI\Normalizer\RefereeSessionNormalizer::class => new \Venne\OpenAPI\Normalizer\RefereeSessionNormalizer(),
+            \Venne\OpenAPI\Normalizer\RefereeStepNormalizer::class => new \Venne\OpenAPI\Normalizer\RefereeStepNormalizer(),
+            \Venne\OpenAPI\Normalizer\OfficialRecordsStepCheckNormalizer::class => new \Venne\OpenAPI\Normalizer\OfficialRecordsStepCheckNormalizer(),
+            \Venne\OpenAPI\Normalizer\OfficialRecordsChecksNormalizer::class => new \Venne\OpenAPI\Normalizer\OfficialRecordsChecksNormalizer(),
+            \Venne\OpenAPI\Normalizer\OfficialRecordsStepNormalizer::class => new \Venne\OpenAPI\Normalizer\OfficialRecordsStepNormalizer(),
+            \Venne\OpenAPI\Normalizer\SessionSupportingDocumentDetailsNormalizer::class => new \Venne\OpenAPI\Normalizer\SessionSupportingDocumentDetailsNormalizer(),
+            \Venne\OpenAPI\Normalizer\DocumentFieldsCheckNormalizer::class => new \Venne\OpenAPI\Normalizer\DocumentFieldsCheckNormalizer(),
+            \Venne\OpenAPI\Normalizer\SupportingDocumentChecksNormalizer::class => new \Venne\OpenAPI\Normalizer\SupportingDocumentChecksNormalizer(),
+            \Venne\OpenAPI\Normalizer\SessionSupportingDocumentNormalizer::class => new \Venne\OpenAPI\Normalizer\SessionSupportingDocumentNormalizer(),
+            \Venne\OpenAPI\Normalizer\SupportingDocumentsStepNormalizer::class => new \Venne\OpenAPI\Normalizer\SupportingDocumentsStepNormalizer(),
+            \Venne\OpenAPI\Normalizer\DigitalIdAddressStepNormalizer::class => new \Venne\OpenAPI\Normalizer\DigitalIdAddressStepNormalizer(),
+            \Venne\OpenAPI\Normalizer\SessionChecksNormalizer::class => new \Venne\OpenAPI\Normalizer\SessionChecksNormalizer(),
+            \Venne\OpenAPI\Normalizer\SessionAuditEntryNormalizer::class => new \Venne\OpenAPI\Normalizer\SessionAuditEntryNormalizer(),
+            \Venne\OpenAPI\Normalizer\RetrieveSessionResponseNormalizer::class => new \Venne\OpenAPI\Normalizer\RetrieveSessionResponseNormalizer(),
+            \Venne\OpenAPI\Normalizer\DeletedResponseNormalizer::class => new \Venne\OpenAPI\Normalizer\DeletedResponseNormalizer(),
+            \Venne\OpenAPI\Normalizer\ListSessionsResponseNormalizer::class => new \Venne\OpenAPI\Normalizer\ListSessionsResponseNormalizer(),
+            \Venne\OpenAPI\Normalizer\ReviewSessionRequestNormalizer::class => new \Venne\OpenAPI\Normalizer\ReviewSessionRequestNormalizer(),
+            \Venne\OpenAPI\Normalizer\ShareSessionResponseNormalizer::class => new \Venne\OpenAPI\Normalizer\ShareSessionResponseNormalizer(),
+            \Venne\OpenAPI\Normalizer\ShareSessionRequestNormalizer::class => new \Venne\OpenAPI\Normalizer\ShareSessionRequestNormalizer(),
+            \Venne\OpenAPI\Normalizer\PublicAddressV2Normalizer::class => new \Venne\OpenAPI\Normalizer\PublicAddressV2Normalizer(),
+            \Venne\OpenAPI\Normalizer\CheckResultNormalizer::class => new \Venne\OpenAPI\Normalizer\CheckResultNormalizer(),
+            \Venne\OpenAPI\Normalizer\OfficialRecordsReportNormalizer::class => new \Venne\OpenAPI\Normalizer\OfficialRecordsReportNormalizer(),
+            \Venne\OpenAPI\Normalizer\OfficialRecordsReportChecksNormalizer::class => new \Venne\OpenAPI\Normalizer\OfficialRecordsReportChecksNormalizer(),
+            \Venne\OpenAPI\Normalizer\OnlineFootprintChecksAnyOf0Normalizer::class => new \Venne\OpenAPI\Normalizer\OnlineFootprintChecksAnyOf0Normalizer(),
+            \Venne\OpenAPI\Normalizer\OnlineFootprintChecksAnyOf1Normalizer::class => new \Venne\OpenAPI\Normalizer\OnlineFootprintChecksAnyOf1Normalizer(),
+            \Venne\OpenAPI\Normalizer\OnlineFootprintVerificationReportNormalizer::class => new \Venne\OpenAPI\Normalizer\OnlineFootprintVerificationReportNormalizer(),
+            \Venne\OpenAPI\Normalizer\RecordAmlVerificationChecksCheckResultNormalizer::class => new \Venne\OpenAPI\Normalizer\RecordAmlVerificationChecksCheckResultNormalizer(),
+            \Venne\OpenAPI\Normalizer\AmlVerificationReportNormalizer::class => new \Venne\OpenAPI\Normalizer\AmlVerificationReportNormalizer(),
+            \Venne\OpenAPI\Normalizer\AdverseMediaRiskArticleNormalizer::class => new \Venne\OpenAPI\Normalizer\AdverseMediaRiskArticleNormalizer(),
+            \Venne\OpenAPI\Normalizer\AdverseMediaRiskReportNormalizer::class => new \Venne\OpenAPI\Normalizer\AdverseMediaRiskReportNormalizer(),
+            \Venne\OpenAPI\Normalizer\EnrichmentReportsNormalizer::class => new \Venne\OpenAPI\Normalizer\EnrichmentReportsNormalizer(),
+            \Venne\OpenAPI\Normalizer\RiskMetadataNormalizer::class => new \Venne\OpenAPI\Normalizer\RiskMetadataNormalizer(),
+            \Venne\OpenAPI\Normalizer\RiskMetadataThresholdsNormalizer::class => new \Venne\OpenAPI\Normalizer\RiskMetadataThresholdsNormalizer(),
+            \Venne\OpenAPI\Normalizer\GetRiskResponseNormalizer::class => new \Venne\OpenAPI\Normalizer\GetRiskResponseNormalizer(),
+            \Venne\OpenAPI\Normalizer\ApiErrorResponseNormalizer::class => new \Venne\OpenAPI\Normalizer\ApiErrorResponseNormalizer(),
+            \Venne\OpenAPI\Normalizer\PublicAddressNormalizer::class => new \Venne\OpenAPI\Normalizer\PublicAddressNormalizer(),
+            \Venne\OpenAPI\Normalizer\RiskCheckThresholdsNormalizer::class => new \Venne\OpenAPI\Normalizer\RiskCheckThresholdsNormalizer(),
+            \Venne\OpenAPI\Normalizer\OfficialRecordsCheckResultNormalizer::class => new \Venne\OpenAPI\Normalizer\OfficialRecordsCheckResultNormalizer(),
+            \Venne\OpenAPI\Normalizer\RiskCheckOfficialRecordsChecksNormalizer::class => new \Venne\OpenAPI\Normalizer\RiskCheckOfficialRecordsChecksNormalizer(),
+            \Venne\OpenAPI\Normalizer\RiskCheckOfficialRecordsReportNormalizer::class => new \Venne\OpenAPI\Normalizer\RiskCheckOfficialRecordsReportNormalizer(),
+            \Venne\OpenAPI\Normalizer\AmlCheckResultNormalizer::class => new \Venne\OpenAPI\Normalizer\AmlCheckResultNormalizer(),
+            \Venne\OpenAPI\Normalizer\RiskCheckAmlChecksNormalizer::class => new \Venne\OpenAPI\Normalizer\RiskCheckAmlChecksNormalizer(),
+            \Venne\OpenAPI\Normalizer\RiskCheckAmlReportNormalizer::class => new \Venne\OpenAPI\Normalizer\RiskCheckAmlReportNormalizer(),
+            \Venne\OpenAPI\Normalizer\RiskCheckAdverseMediaArticleNormalizer::class => new \Venne\OpenAPI\Normalizer\RiskCheckAdverseMediaArticleNormalizer(),
+            \Venne\OpenAPI\Normalizer\RiskCheckAdverseMediaReportNormalizer::class => new \Venne\OpenAPI\Normalizer\RiskCheckAdverseMediaReportNormalizer(),
+            \Venne\OpenAPI\Normalizer\RiskCheckEnrichmentReportsNormalizer::class => new \Venne\OpenAPI\Normalizer\RiskCheckEnrichmentReportsNormalizer(),
+            \Venne\OpenAPI\Normalizer\RiskCheckResponseNormalizer::class => new \Venne\OpenAPI\Normalizer\RiskCheckResponseNormalizer(),
+            \Venne\OpenAPI\Normalizer\MonitoringParamsNormalizer::class => new \Venne\OpenAPI\Normalizer\MonitoringParamsNormalizer(),
+            \Venne\OpenAPI\Normalizer\ThresholdParamsNormalizer::class => new \Venne\OpenAPI\Normalizer\ThresholdParamsNormalizer(),
+            \Venne\OpenAPI\Normalizer\CheckRiskRequestNormalizer::class => new \Venne\OpenAPI\Normalizer\CheckRiskRequestNormalizer(),
+            \Venne\OpenAPI\Normalizer\ListRiskChecksResponseNormalizer::class => new \Venne\OpenAPI\Normalizer\ListRiskChecksResponseNormalizer(),
+            \Venne\OpenAPI\Normalizer\ShareRiskCheckResponseNormalizer::class => new \Venne\OpenAPI\Normalizer\ShareRiskCheckResponseNormalizer(),
+            \Venne\OpenAPI\Normalizer\ShareRiskCheckRequestNormalizer::class => new \Venne\OpenAPI\Normalizer\ShareRiskCheckRequestNormalizer(),
+            \Venne\OpenAPI\Normalizer\PostcodeAddressNormalizer::class => new \Venne\OpenAPI\Normalizer\PostcodeAddressNormalizer(),
+            \Venne\OpenAPI\Normalizer\PostcodeResponseNormalizer::class => new \Venne\OpenAPI\Normalizer\PostcodeResponseNormalizer(),
+            \Venne\OpenAPI\Normalizer\AuthenticateResponseNormalizer::class => new \Venne\OpenAPI\Normalizer\AuthenticateResponseNormalizer(),
+            \Venne\OpenAPI\Normalizer\AuthenticateRequestNormalizer::class => new \Venne\OpenAPI\Normalizer\AuthenticateRequestNormalizer(),
+            \Venne\OpenAPI\Normalizer\ArtefactResponseNormalizer::class => new \Venne\OpenAPI\Normalizer\ArtefactResponseNormalizer(),
+            \Venne\OpenAPI\Normalizer\AlertDatasetNormalizer::class => new \Venne\OpenAPI\Normalizer\AlertDatasetNormalizer(),
+            \Venne\OpenAPI\Normalizer\AlertMatchNormalizer::class => new \Venne\OpenAPI\Normalizer\AlertMatchNormalizer(),
+            \Venne\OpenAPI\Normalizer\AmlAlertResponseNormalizer::class => new \Venne\OpenAPI\Normalizer\AmlAlertResponseNormalizer(),
+            \Venne\OpenAPI\Normalizer\FraudAlertResponseNormalizer::class => new \Venne\OpenAPI\Normalizer\FraudAlertResponseNormalizer(),
+            \Venne\OpenAPI\Normalizer\ListAlertsResponseNormalizer::class => new \Venne\OpenAPI\Normalizer\ListAlertsResponseNormalizer(),
+            \Venne\OpenAPI\Normalizer\AccountMonitoringNormalizer::class => new \Venne\OpenAPI\Normalizer\AccountMonitoringNormalizer(),
+            \Venne\OpenAPI\Normalizer\AccountBlockDetailsNormalizer::class => new \Venne\OpenAPI\Normalizer\AccountBlockDetailsNormalizer(),
+            \Venne\OpenAPI\Normalizer\AccountResponseNormalizer::class => new \Venne\OpenAPI\Normalizer\AccountResponseNormalizer(),
+            \Venne\OpenAPI\Normalizer\CreateAccountRequestNormalizer::class => new \Venne\OpenAPI\Normalizer\CreateAccountRequestNormalizer(),
+            \Venne\OpenAPI\Normalizer\UpdateAccountRequestNormalizer::class => new \Venne\OpenAPI\Normalizer\UpdateAccountRequestNormalizer(),
+            \Venne\OpenAPI\Normalizer\ListAccountsResponseNormalizer::class => new \Venne\OpenAPI\Normalizer\ListAccountsResponseNormalizer(),
+            \Venne\OpenAPI\Normalizer\BlockAccountRequestNormalizer::class => new \Venne\OpenAPI\Normalizer\BlockAccountRequestNormalizer(),
+            \Venne\OpenAPI\Normalizer\MonitorAccountRequestNormalizer::class => new \Venne\OpenAPI\Normalizer\MonitorAccountRequestNormalizer(),
+            \Venne\OpenAPI\Normalizer\ArtefactsPostBodyNormalizer::class => new \Venne\OpenAPI\Normalizer\ArtefactsPostBodyNormalizer(),
+            \Venne\OpenAPI\Runtime\Normalizer\ReferenceNormalizer::class => new \Venne\OpenAPI\Runtime\Normalizer\ReferenceNormalizer(),
+            default => throw new \InvalidArgumentException('Unknown normalizer class: ' . $normalizerClass),
+        };
+        if ($normalizer instanceof \Symfony\Component\Serializer\Normalizer\NormalizerAwareInterface) {
+            $normalizer->setNormalizer($this->normalizer);
+        }
+        if ($normalizer instanceof \Symfony\Component\Serializer\Normalizer\DenormalizerAwareInterface) {
+            $normalizer->setDenormalizer($this->denormalizer);
+        }
         $this->normalizersCache[$normalizerClass] = $normalizer;
         return $normalizer;
     }

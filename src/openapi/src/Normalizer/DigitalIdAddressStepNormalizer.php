@@ -29,38 +29,54 @@ class DigitalIdAddressStepNormalizer implements DenormalizerInterface, Normalize
     {
         $object = new \Venne\OpenAPI\Model\DigitalIdAddressStep();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Venne\OpenAPI\Model\DigitalIdAddressStep::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('type', $data)) {
-            $object->setType($data['type']);
+            $object->type = $data['type'];
         }
         if (\array_key_exists('state', $data)) {
-            $object->setState($data['state']);
+            $object->state = $data['state'];
         }
         if (\array_key_exists('submitted_at', $data)) {
-            $object->setSubmittedAt($data['submitted_at']);
+            $object->submittedAt = $data['submitted_at'];
         }
         if (\array_key_exists('address', $data) && $data['address'] !== null) {
-            $object->setAddress($this->denormalizer->denormalize($data['address'], \Venne\OpenAPI\Model\DigitalIdAddressStepAddress::class, 'json', $context));
+            $object->address = $this->denormalizer->denormalize($data['address'], \Venne\OpenAPI\Model\SessionAddress::class, 'json', $context);
         }
-        elseif (\array_key_exists('address', $data) && $data['address'] === null) {
-            $object->setAddress(null);
+        elseif (\array_key_exists('address', $data)) {
+            $object->address = null;
         }
         return $object;
     }
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['type'] = $data->getType();
-        $dataArray['state'] = $data->getState();
-        $dataArray['submitted_at'] = $data->getSubmittedAt();
-        $dataArray['address'] = $data->getAddress() === null ? null : new \Venne\OpenAPI\Runtime\JsonObject($this->normalizer->normalize($data->getAddress(), 'json', $context));
+        if (!array_key_exists('type', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Venne\OpenAPI\Model\DigitalIdAddressStep::class, 'type');
+        }
+        $dataArray['type'] = $data->type;
+        if (!array_key_exists('state', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Venne\OpenAPI\Model\DigitalIdAddressStep::class, 'state');
+        }
+        $dataArray['state'] = $data->state;
+        if (!array_key_exists('submittedAt', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Venne\OpenAPI\Model\DigitalIdAddressStep::class, 'submittedAt');
+        }
+        $dataArray['submitted_at'] = $data->submittedAt;
+        if (!array_key_exists('address', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Venne\OpenAPI\Model\DigitalIdAddressStep::class, 'address');
+        }
+        $normalized = $data->address === null ? null : $this->normalizer->normalize($data->address, 'json', $context);
+        $dataArray['address'] = \is_iterable($normalized) ? new \Venne\OpenAPI\Runtime\JsonObject($normalized) : $normalized;
         return $dataArray;
     }
     public function getSupportedTypes(?string $format = null): array

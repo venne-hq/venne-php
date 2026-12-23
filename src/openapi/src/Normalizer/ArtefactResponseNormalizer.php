@@ -29,63 +29,90 @@ class ArtefactResponseNormalizer implements DenormalizerInterface, NormalizerInt
     {
         $object = new \Venne\OpenAPI\Model\ArtefactResponse();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Venne\OpenAPI\Model\ArtefactResponse::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('size', $data) && \is_int($data['size'])) {
             $data['size'] = (float) $data['size'];
         }
         if (\array_key_exists('id', $data)) {
-            $object->setId($data['id']);
+            $object->id = $data['id'];
         }
         if (\array_key_exists('purpose', $data)) {
-            $object->setPurpose($data['purpose']);
+            $object->purpose = $data['purpose'];
         }
         if (\array_key_exists('media_type', $data)) {
-            $object->setMediaType($data['media_type']);
+            $object->mediaType = $data['media_type'];
         }
         if (\array_key_exists('size', $data)) {
-            $object->setSize($data['size']);
+            $object->size = $data['size'];
         }
         if (\array_key_exists('download_url', $data) && $data['download_url'] !== null) {
-            $object->setDownloadUrl($data['download_url']);
+            $object->downloadUrl = $data['download_url'];
         }
-        elseif (\array_key_exists('download_url', $data) && $data['download_url'] === null) {
-            $object->setDownloadUrl(null);
+        elseif (\array_key_exists('download_url', $data)) {
+            $object->downloadUrl = null;
         }
         if (\array_key_exists('created_at', $data)) {
-            $object->setCreatedAt($data['created_at']);
+            $object->createdAt = $data['created_at'];
         }
         if (\array_key_exists('download_url_expires_at', $data) && $data['download_url_expires_at'] !== null) {
-            $object->setDownloadUrlExpiresAt($data['download_url_expires_at']);
+            $object->downloadUrlExpiresAt = $data['download_url_expires_at'];
         }
-        elseif (\array_key_exists('download_url_expires_at', $data) && $data['download_url_expires_at'] === null) {
-            $object->setDownloadUrlExpiresAt(null);
+        elseif (\array_key_exists('download_url_expires_at', $data)) {
+            $object->downloadUrlExpiresAt = null;
         }
         if (\array_key_exists('expires_at', $data) && $data['expires_at'] !== null) {
-            $object->setExpiresAt($data['expires_at']);
+            $object->expiresAt = $data['expires_at'];
         }
-        elseif (\array_key_exists('expires_at', $data) && $data['expires_at'] === null) {
-            $object->setExpiresAt(null);
+        elseif (\array_key_exists('expires_at', $data)) {
+            $object->expiresAt = null;
         }
         return $object;
     }
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['id'] = $data->getId();
-        $dataArray['purpose'] = $data->getPurpose();
-        $dataArray['media_type'] = $data->getMediaType();
-        $dataArray['size'] = $data->getSize();
-        $dataArray['download_url'] = $data->getDownloadUrl();
-        $dataArray['created_at'] = $data->getCreatedAt();
-        $dataArray['download_url_expires_at'] = $data->getDownloadUrlExpiresAt();
-        $dataArray['expires_at'] = $data->getExpiresAt();
+        if (!array_key_exists('id', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Venne\OpenAPI\Model\ArtefactResponse::class, 'id');
+        }
+        $dataArray['id'] = $data->id;
+        if (!array_key_exists('purpose', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Venne\OpenAPI\Model\ArtefactResponse::class, 'purpose');
+        }
+        $dataArray['purpose'] = $data->purpose;
+        if (!array_key_exists('mediaType', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Venne\OpenAPI\Model\ArtefactResponse::class, 'mediaType');
+        }
+        $dataArray['media_type'] = $data->mediaType;
+        if (!array_key_exists('size', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Venne\OpenAPI\Model\ArtefactResponse::class, 'size');
+        }
+        $dataArray['size'] = $data->size;
+        if (!array_key_exists('downloadUrl', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Venne\OpenAPI\Model\ArtefactResponse::class, 'downloadUrl');
+        }
+        $dataArray['download_url'] = $data->downloadUrl;
+        if (!array_key_exists('createdAt', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Venne\OpenAPI\Model\ArtefactResponse::class, 'createdAt');
+        }
+        $dataArray['created_at'] = $data->createdAt;
+        if (!array_key_exists('downloadUrlExpiresAt', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Venne\OpenAPI\Model\ArtefactResponse::class, 'downloadUrlExpiresAt');
+        }
+        $dataArray['download_url_expires_at'] = $data->downloadUrlExpiresAt;
+        if (!array_key_exists('expiresAt', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Venne\OpenAPI\Model\ArtefactResponse::class, 'expiresAt');
+        }
+        $dataArray['expires_at'] = $data->expiresAt;
         return $dataArray;
     }
     public function getSupportedTypes(?string $format = null): array

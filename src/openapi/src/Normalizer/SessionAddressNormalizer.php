@@ -29,75 +29,102 @@ class SessionAddressNormalizer implements DenormalizerInterface, NormalizerInter
     {
         $object = new \Venne\OpenAPI\Model\SessionAddress();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Venne\OpenAPI\Model\SessionAddress::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('residence_number', $data) && $data['residence_number'] !== null) {
-            $object->setResidenceNumber($data['residence_number']);
+            $object->residenceNumber = $data['residence_number'];
         }
-        elseif (\array_key_exists('residence_number', $data) && $data['residence_number'] === null) {
-            $object->setResidenceNumber(null);
+        elseif (\array_key_exists('residence_number', $data)) {
+            $object->residenceNumber = null;
         }
         if (\array_key_exists('building_name', $data) && $data['building_name'] !== null) {
-            $object->setBuildingName($data['building_name']);
+            $object->buildingName = $data['building_name'];
         }
-        elseif (\array_key_exists('building_name', $data) && $data['building_name'] === null) {
-            $object->setBuildingName(null);
+        elseif (\array_key_exists('building_name', $data)) {
+            $object->buildingName = null;
         }
         if (\array_key_exists('street', $data) && $data['street'] !== null) {
-            $object->setStreet($data['street']);
+            $object->street = $data['street'];
         }
-        elseif (\array_key_exists('street', $data) && $data['street'] === null) {
-            $object->setStreet(null);
+        elseif (\array_key_exists('street', $data)) {
+            $object->street = null;
         }
         if (\array_key_exists('city', $data) && $data['city'] !== null) {
-            $object->setCity($data['city']);
+            $object->city = $data['city'];
         }
-        elseif (\array_key_exists('city', $data) && $data['city'] === null) {
-            $object->setCity(null);
+        elseif (\array_key_exists('city', $data)) {
+            $object->city = null;
         }
         if (\array_key_exists('postcode', $data) && $data['postcode'] !== null) {
-            $object->setPostcode($data['postcode']);
+            $object->postcode = $data['postcode'];
         }
-        elseif (\array_key_exists('postcode', $data) && $data['postcode'] === null) {
-            $object->setPostcode(null);
+        elseif (\array_key_exists('postcode', $data)) {
+            $object->postcode = null;
         }
         if (\array_key_exists('region', $data) && $data['region'] !== null) {
-            $object->setRegion($data['region']);
+            $object->region = $data['region'];
         }
-        elseif (\array_key_exists('region', $data) && $data['region'] === null) {
-            $object->setRegion(null);
+        elseif (\array_key_exists('region', $data)) {
+            $object->region = null;
         }
         if (\array_key_exists('country_code', $data) && $data['country_code'] !== null) {
-            $object->setCountryCode($data['country_code']);
+            $object->countryCode = $data['country_code'];
         }
-        elseif (\array_key_exists('country_code', $data) && $data['country_code'] === null) {
-            $object->setCountryCode(null);
+        elseif (\array_key_exists('country_code', $data)) {
+            $object->countryCode = null;
         }
         if (\array_key_exists('line1', $data) && $data['line1'] !== null) {
-            $object->setLine1($data['line1']);
+            $object->line1 = $data['line1'];
         }
-        elseif (\array_key_exists('line1', $data) && $data['line1'] === null) {
-            $object->setLine1(null);
+        elseif (\array_key_exists('line1', $data)) {
+            $object->line1 = null;
         }
         return $object;
     }
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['residence_number'] = $data->getResidenceNumber();
-        $dataArray['building_name'] = $data->getBuildingName();
-        $dataArray['street'] = $data->getStreet();
-        $dataArray['city'] = $data->getCity();
-        $dataArray['postcode'] = $data->getPostcode();
-        $dataArray['region'] = $data->getRegion();
-        $dataArray['country_code'] = $data->getCountryCode();
-        $dataArray['line1'] = $data->getLine1();
+        if (!array_key_exists('residenceNumber', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Venne\OpenAPI\Model\SessionAddress::class, 'residenceNumber');
+        }
+        $dataArray['residence_number'] = $data->residenceNumber;
+        if (!array_key_exists('buildingName', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Venne\OpenAPI\Model\SessionAddress::class, 'buildingName');
+        }
+        $dataArray['building_name'] = $data->buildingName;
+        if (!array_key_exists('street', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Venne\OpenAPI\Model\SessionAddress::class, 'street');
+        }
+        $dataArray['street'] = $data->street;
+        if (!array_key_exists('city', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Venne\OpenAPI\Model\SessionAddress::class, 'city');
+        }
+        $dataArray['city'] = $data->city;
+        if (!array_key_exists('postcode', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Venne\OpenAPI\Model\SessionAddress::class, 'postcode');
+        }
+        $dataArray['postcode'] = $data->postcode;
+        if (!array_key_exists('region', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Venne\OpenAPI\Model\SessionAddress::class, 'region');
+        }
+        $dataArray['region'] = $data->region;
+        if (!array_key_exists('countryCode', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Venne\OpenAPI\Model\SessionAddress::class, 'countryCode');
+        }
+        $dataArray['country_code'] = $data->countryCode;
+        if (!array_key_exists('line1', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Venne\OpenAPI\Model\SessionAddress::class, 'line1');
+        }
+        $dataArray['line1'] = $data->line1;
         return $dataArray;
     }
     public function getSupportedTypes(?string $format = null): array

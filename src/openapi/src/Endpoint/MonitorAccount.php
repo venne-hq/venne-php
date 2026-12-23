@@ -6,16 +6,13 @@ class MonitorAccount extends \Venne\OpenAPI\Runtime\Client\BaseEndpoint implemen
 {
     protected $id;
     /**
+     * Monitor an account
+     *
      * Turns monitoring on or off for an account.
-     *
      * Returns the updated account. Sending the same value again returns it unchanged. Monitoring can't be changed on a closed account. [Reopen it](/api/v2/reopen-account) first. Turning it on needs the account's name and date of birth. To add them, use [Update an account](/api/v2/update-account).
-     *
      * ### Monitoring
-     *
      * While an account is monitored, Venne screens the person regularly and raises an alert for each new match. See [List alerts](/api/v2/list-alerts). Turning it off keeps the alerts already raised.
-     *
      * ### Sandbox
-     *
      * Alerts aren't raised on their own in sandbox. [Trigger one from the dashboard](/sandbox#alerts).
      * @param string $id The ID of the account, prefixed with `acc_`.
      * @param \Venne\OpenAPI\Model\MonitorAccountRequest $requestBody
@@ -34,7 +31,7 @@ class MonitorAccount extends \Venne\OpenAPI\Runtime\Client\BaseEndpoint implemen
     {
         return str_replace(['{id}'], [rawurlencode($this->id)], '/accounts/{id}/monitor');
     }
-    public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer, $streamFactory = null): array
+    public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer): array
     {
         if ($this->body instanceof \Venne\OpenAPI\Model\MonitorAccountRequest) {
             return [['Content-Type' => ['application/json']], \Venne\OpenAPI\Runtime\Client\JsonPayload::encode($serializer, $this->body)];
@@ -57,46 +54,56 @@ class MonitorAccount extends \Venne\OpenAPI\Runtime\Client\BaseEndpoint implemen
      * @throws \Venne\OpenAPI\Exception\MonitorAccountUnprocessableEntityException
      * @throws \Venne\OpenAPI\Exception\MonitorAccountTooManyRequestsException
      * @throws \Venne\OpenAPI\Exception\MonitorAccountServiceUnavailableException
+     * @throws \Venne\OpenAPI\Exception\BadResponseException
      *
-     * @return null|\Venne\OpenAPI\Model\AccountResponse
+     * @return \Venne\OpenAPI\Model\AccountResponse
      */
-    protected function transformResponseBody(\Psr\Http\Message\ResponseInterface $response, \Symfony\Component\Serializer\SerializerInterface $serializer, ?string $contentType = null)
+    protected function transformResponseBody(\Symfony\Contracts\HttpClient\ResponseInterface $response, \Symfony\Component\Serializer\SerializerInterface $serializer, ?string $contentType = null)
     {
         $status = $response->getStatusCode();
-        $body = (string) $response->getBody();
-        if (is_null($contentType) === false && (200 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
-            return $serializer->deserialize($body, 'Venne\OpenAPI\Model\AccountResponse', 'json');
+        $body = $response->getContent(false);
+        if ($contentType !== null && (200 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
+            return $this->deserializeResponse($serializer, $body, 'Venne\OpenAPI\Model\AccountResponse', 'json');
         }
-        if (is_null($contentType) === false && (401 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
-            throw new \Venne\OpenAPI\Exception\MonitorAccountUnauthorizedException($serializer->deserialize($body, 'Venne\OpenAPI\Model\HttpErrorBody', 'json'), $response);
+        if ($contentType !== null && (401 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
+            throw new \Venne\OpenAPI\Exception\MonitorAccountUnauthorizedException($this->deserializeResponse($serializer, $body, 'Venne\OpenAPI\Model\HttpErrorBody', 'json'), $response);
         }
-        if (is_null($contentType) === false && (403 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
-            throw new \Venne\OpenAPI\Exception\MonitorAccountForbiddenException($serializer->deserialize($body, 'Venne\OpenAPI\Model\HttpErrorBody', 'json'), $response);
+        if ($contentType !== null && (403 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
+            throw new \Venne\OpenAPI\Exception\MonitorAccountForbiddenException($this->deserializeResponse($serializer, $body, 'Venne\OpenAPI\Model\HttpErrorBody', 'json'), $response);
         }
-        if (is_null($contentType) === false && (404 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
-            throw new \Venne\OpenAPI\Exception\MonitorAccountNotFoundException($serializer->deserialize($body, 'Venne\OpenAPI\Model\HttpErrorBody', 'json'), $response);
+        if ($contentType !== null && (404 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
+            throw new \Venne\OpenAPI\Exception\MonitorAccountNotFoundException($this->deserializeResponse($serializer, $body, 'Venne\OpenAPI\Model\HttpErrorBody', 'json'), $response);
         }
-        if (is_null($contentType) === false && (405 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
-            throw new \Venne\OpenAPI\Exception\MonitorAccountMethodNotAllowedException($serializer->deserialize($body, 'Venne\OpenAPI\Model\HttpErrorBody', 'json'), $response);
+        if ($contentType !== null && (405 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
+            throw new \Venne\OpenAPI\Exception\MonitorAccountMethodNotAllowedException($this->deserializeResponse($serializer, $body, 'Venne\OpenAPI\Model\HttpErrorBody', 'json'), $response);
         }
-        if (is_null($contentType) === false && (409 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
-            throw new \Venne\OpenAPI\Exception\MonitorAccountConflictException($serializer->deserialize($body, 'Venne\OpenAPI\Model\HttpErrorBody', 'json'), $response);
+        if ($contentType !== null && (409 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
+            throw new \Venne\OpenAPI\Exception\MonitorAccountConflictException($this->deserializeResponse($serializer, $body, 'Venne\OpenAPI\Model\HttpErrorBody', 'json'), $response);
         }
-        if (is_null($contentType) === false && (413 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
-            throw new \Venne\OpenAPI\Exception\MonitorAccountRequestEntityTooLargeException($serializer->deserialize($body, 'Venne\OpenAPI\Model\HttpErrorBody', 'json'), $response);
+        if ($contentType !== null && (413 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
+            throw new \Venne\OpenAPI\Exception\MonitorAccountRequestEntityTooLargeException($this->deserializeResponse($serializer, $body, 'Venne\OpenAPI\Model\HttpErrorBody', 'json'), $response);
         }
-        if (is_null($contentType) === false && (422 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
-            throw new \Venne\OpenAPI\Exception\MonitorAccountUnprocessableEntityException($serializer->deserialize($body, 'Venne\OpenAPI\Model\HttpErrorBody', 'json'), $response);
+        if ($contentType !== null && (422 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
+            throw new \Venne\OpenAPI\Exception\MonitorAccountUnprocessableEntityException($this->deserializeResponse($serializer, $body, 'Venne\OpenAPI\Model\HttpErrorBody', 'json'), $response);
         }
-        if (is_null($contentType) === false && (429 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
-            throw new \Venne\OpenAPI\Exception\MonitorAccountTooManyRequestsException($serializer->deserialize($body, 'Venne\OpenAPI\Model\HttpErrorBody', 'json'), $response);
+        if ($contentType !== null && (429 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
+            throw new \Venne\OpenAPI\Exception\MonitorAccountTooManyRequestsException($this->deserializeResponse($serializer, $body, 'Venne\OpenAPI\Model\HttpErrorBody', 'json'), $response);
         }
-        if (is_null($contentType) === false && (503 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
-            throw new \Venne\OpenAPI\Exception\MonitorAccountServiceUnavailableException($serializer->deserialize($body, 'Venne\OpenAPI\Model\HttpErrorBody', 'json'), $response);
+        if ($contentType !== null && (503 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
+            throw new \Venne\OpenAPI\Exception\MonitorAccountServiceUnavailableException($this->deserializeResponse($serializer, $body, 'Venne\OpenAPI\Model\HttpErrorBody', 'json'), $response);
         }
+        throw new \Venne\OpenAPI\Exception\BadResponseException($status, $body, $response);
     }
     public function getAuthenticationScopes(): array
     {
-        return ['bearerAuth'];
+        return [['bearerAuth']];
+    }
+    public function getFetchMode(): string
+    {
+        return \Jane\Component\OpenApiRuntime\Client\FetchMode::Eager->value;
+    }
+    public function getTargetClass(): ?string
+    {
+        return null;
     }
 }

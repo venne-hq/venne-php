@@ -29,24 +29,28 @@ class RiskMetadataNormalizer implements DenormalizerInterface, NormalizerInterfa
     {
         $object = new \Venne\OpenAPI\Model\RiskMetadata();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Venne\OpenAPI\Model\RiskMetadata::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('thresholds', $data)) {
-            $object->setThresholds($this->denormalizer->denormalize($data['thresholds'], \Venne\OpenAPI\Model\RiskMetadataThresholds::class, 'json', $context));
+            $object->thresholds = $this->denormalizer->denormalize($data['thresholds'], \Venne\OpenAPI\Model\RiskMetadataThresholds::class, 'json', $context);
         }
         return $object;
     }
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if ($data->isInitialized('thresholds') && null !== $data->getThresholds()) {
-            $dataArray['thresholds'] = $data->getThresholds() === null ? null : new \Venne\OpenAPI\Runtime\JsonObject($this->normalizer->normalize($data->getThresholds(), 'json', $context));
+        if (array_key_exists('thresholds', get_object_vars($data)) && null !== ($data->thresholds ?? null)) {
+            $normalized = $this->normalizer->normalize($data->thresholds, 'json', $context);
+            $dataArray['thresholds'] = \is_iterable($normalized) ? new \Venne\OpenAPI\Runtime\JsonObject($normalized) : $normalized;
         }
         return $dataArray;
     }

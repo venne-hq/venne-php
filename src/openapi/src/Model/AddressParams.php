@@ -5,207 +5,45 @@ namespace Venne\OpenAPI\Model;
 class AddressParams
 {
     /**
-     * @var array
-     */
-    protected $initialized = [];
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
      * The house or building number, with any flat or unit number in front.
      *
      * @var string|null
      */
-    protected $residenceNumber;
+    public ?string $residenceNumber;
     /**
      * The building's name.
      *
      * @var string|null
      */
-    protected $buildingName;
+    public ?string $buildingName;
     /**
      * The street name.
      *
      * @var string|null
      */
-    protected $street;
+    public ?string $street;
     /**
      * The town or city.
      *
      * @var string|null
      */
-    protected $city;
+    public ?string $city;
     /**
      * The postcode.
      *
      * @var string|null
      */
-    protected $postcode;
+    public ?string $postcode;
     /**
      * The county, state or province.
      *
      * @var string|null
      */
-    protected $region;
+    public ?string $region;
     /**
      * The two-letter country code (ISO 3166-1 alpha-2).
      *
      * @var string|null
      */
-    protected $countryCode;
-    /**
-     * The house or building number, with any flat or unit number in front.
-     *
-     * @return string|null
-     */
-    public function getResidenceNumber(): ?string
-    {
-        return $this->residenceNumber;
-    }
-    /**
-     * The house or building number, with any flat or unit number in front.
-     *
-     * @param string|null $residenceNumber
-     *
-     * @return self
-     */
-    public function setResidenceNumber(?string $residenceNumber): self
-    {
-        $this->initialized['residenceNumber'] = true;
-        $this->residenceNumber = $residenceNumber;
-        return $this;
-    }
-    /**
-     * The building's name.
-     *
-     * @return string|null
-     */
-    public function getBuildingName(): ?string
-    {
-        return $this->buildingName;
-    }
-    /**
-     * The building's name.
-     *
-     * @param string|null $buildingName
-     *
-     * @return self
-     */
-    public function setBuildingName(?string $buildingName): self
-    {
-        $this->initialized['buildingName'] = true;
-        $this->buildingName = $buildingName;
-        return $this;
-    }
-    /**
-     * The street name.
-     *
-     * @return string|null
-     */
-    public function getStreet(): ?string
-    {
-        return $this->street;
-    }
-    /**
-     * The street name.
-     *
-     * @param string|null $street
-     *
-     * @return self
-     */
-    public function setStreet(?string $street): self
-    {
-        $this->initialized['street'] = true;
-        $this->street = $street;
-        return $this;
-    }
-    /**
-     * The town or city.
-     *
-     * @return string|null
-     */
-    public function getCity(): ?string
-    {
-        return $this->city;
-    }
-    /**
-     * The town or city.
-     *
-     * @param string|null $city
-     *
-     * @return self
-     */
-    public function setCity(?string $city): self
-    {
-        $this->initialized['city'] = true;
-        $this->city = $city;
-        return $this;
-    }
-    /**
-     * The postcode.
-     *
-     * @return string|null
-     */
-    public function getPostcode(): ?string
-    {
-        return $this->postcode;
-    }
-    /**
-     * The postcode.
-     *
-     * @param string|null $postcode
-     *
-     * @return self
-     */
-    public function setPostcode(?string $postcode): self
-    {
-        $this->initialized['postcode'] = true;
-        $this->postcode = $postcode;
-        return $this;
-    }
-    /**
-     * The county, state or province.
-     *
-     * @return string|null
-     */
-    public function getRegion(): ?string
-    {
-        return $this->region;
-    }
-    /**
-     * The county, state or province.
-     *
-     * @param string|null $region
-     *
-     * @return self
-     */
-    public function setRegion(?string $region): self
-    {
-        $this->initialized['region'] = true;
-        $this->region = $region;
-        return $this;
-    }
-    /**
-     * The two-letter country code (ISO 3166-1 alpha-2).
-     *
-     * @return string|null
-     */
-    public function getCountryCode(): ?string
-    {
-        return $this->countryCode;
-    }
-    /**
-     * The two-letter country code (ISO 3166-1 alpha-2).
-     *
-     * @param string|null $countryCode
-     *
-     * @return self
-     */
-    public function setCountryCode(?string $countryCode): self
-    {
-        $this->initialized['countryCode'] = true;
-        $this->countryCode = $countryCode;
-        return $this;
-    }
+    public ?string $countryCode;
 }

@@ -29,34 +29,46 @@ class ShareSessionResponseNormalizer implements DenormalizerInterface, Normalize
     {
         $object = new \Venne\OpenAPI\Model\ShareSessionResponse();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Venne\OpenAPI\Model\ShareSessionResponse::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('expires_in', $data) && \is_int($data['expires_in'])) {
             $data['expires_in'] = (float) $data['expires_in'];
         }
         if (\array_key_exists('url', $data)) {
-            $object->setUrl($data['url']);
+            $object->url = $data['url'];
         }
         if (\array_key_exists('expires_in', $data)) {
-            $object->setExpiresIn($data['expires_in']);
+            $object->expiresIn = $data['expires_in'];
         }
         if (\array_key_exists('expires_at', $data)) {
-            $object->setExpiresAt($data['expires_at']);
+            $object->expiresAt = $data['expires_at'];
         }
         return $object;
     }
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['url'] = $data->getUrl();
-        $dataArray['expires_in'] = $data->getExpiresIn();
-        $dataArray['expires_at'] = $data->getExpiresAt();
+        if (!array_key_exists('url', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Venne\OpenAPI\Model\ShareSessionResponse::class, 'url');
+        }
+        $dataArray['url'] = $data->url;
+        if (!array_key_exists('expiresIn', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Venne\OpenAPI\Model\ShareSessionResponse::class, 'expiresIn');
+        }
+        $dataArray['expires_in'] = $data->expiresIn;
+        if (!array_key_exists('expiresAt', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Venne\OpenAPI\Model\ShareSessionResponse::class, 'expiresAt');
+        }
+        $dataArray['expires_at'] = $data->expiresAt;
         return $dataArray;
     }
     public function getSupportedTypes(?string $format = null): array

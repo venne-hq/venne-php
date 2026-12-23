@@ -29,30 +29,35 @@ class OfficialRecordsChecksNormalizer implements DenormalizerInterface, Normaliz
     {
         $object = new \Venne\OpenAPI\Model\OfficialRecordsChecks();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Venne\OpenAPI\Model\OfficialRecordsChecks::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('identity_match', $data)) {
-            $object->setIdentityMatch($this->denormalizer->denormalize($data['identity_match'], \Venne\OpenAPI\Model\OfficialRecordsStepCheck::class, 'json', $context));
+            $object->identityMatch = $this->denormalizer->denormalize($data['identity_match'], \Venne\OpenAPI\Model\OfficialRecordsStepCheck::class, 'json', $context);
         }
         if (\array_key_exists('residency_match', $data)) {
-            $object->setResidencyMatch($this->denormalizer->denormalize($data['residency_match'], \Venne\OpenAPI\Model\OfficialRecordsStepCheck::class, 'json', $context));
+            $object->residencyMatch = $this->denormalizer->denormalize($data['residency_match'], \Venne\OpenAPI\Model\OfficialRecordsStepCheck::class, 'json', $context);
         }
         return $object;
     }
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if ($data->isInitialized('identityMatch') && null !== $data->getIdentityMatch()) {
-            $dataArray['identity_match'] = $data->getIdentityMatch() === null ? null : new \Venne\OpenAPI\Runtime\JsonObject($this->normalizer->normalize($data->getIdentityMatch(), 'json', $context));
+        if (array_key_exists('identityMatch', get_object_vars($data)) && null !== ($data->identityMatch ?? null)) {
+            $normalized = $this->normalizer->normalize($data->identityMatch, 'json', $context);
+            $dataArray['identity_match'] = \is_iterable($normalized) ? new \Venne\OpenAPI\Runtime\JsonObject($normalized) : $normalized;
         }
-        if ($data->isInitialized('residencyMatch') && null !== $data->getResidencyMatch()) {
-            $dataArray['residency_match'] = $data->getResidencyMatch() === null ? null : new \Venne\OpenAPI\Runtime\JsonObject($this->normalizer->normalize($data->getResidencyMatch(), 'json', $context));
+        if (array_key_exists('residencyMatch', get_object_vars($data)) && null !== ($data->residencyMatch ?? null)) {
+            $normalized_1 = $this->normalizer->normalize($data->residencyMatch, 'json', $context);
+            $dataArray['residency_match'] = \is_iterable($normalized_1) ? new \Venne\OpenAPI\Runtime\JsonObject($normalized_1) : $normalized_1;
         }
         return $dataArray;
     }

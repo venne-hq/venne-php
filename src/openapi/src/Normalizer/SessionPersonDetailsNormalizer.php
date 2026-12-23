@@ -29,61 +29,83 @@ class SessionPersonDetailsNormalizer implements DenormalizerInterface, Normalize
     {
         $object = new \Venne\OpenAPI\Model\SessionPersonDetails();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Venne\OpenAPI\Model\SessionPersonDetails::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('first_name', $data) && $data['first_name'] !== null) {
-            $object->setFirstName($data['first_name']);
+            $object->firstName = $data['first_name'];
         }
-        elseif (\array_key_exists('first_name', $data) && $data['first_name'] === null) {
-            $object->setFirstName(null);
+        elseif (\array_key_exists('first_name', $data)) {
+            $object->firstName = null;
         }
         if (\array_key_exists('last_name', $data) && $data['last_name'] !== null) {
-            $object->setLastName($data['last_name']);
+            $object->lastName = $data['last_name'];
         }
-        elseif (\array_key_exists('last_name', $data) && $data['last_name'] === null) {
-            $object->setLastName(null);
+        elseif (\array_key_exists('last_name', $data)) {
+            $object->lastName = null;
         }
         if (\array_key_exists('date_of_birth', $data) && $data['date_of_birth'] !== null) {
-            $object->setDateOfBirth($data['date_of_birth']);
+            $object->dateOfBirth = $data['date_of_birth'];
         }
-        elseif (\array_key_exists('date_of_birth', $data) && $data['date_of_birth'] === null) {
-            $object->setDateOfBirth(null);
+        elseif (\array_key_exists('date_of_birth', $data)) {
+            $object->dateOfBirth = null;
         }
         if (\array_key_exists('email', $data) && $data['email'] !== null) {
-            $object->setEmail($data['email']);
+            $object->email = $data['email'];
         }
-        elseif (\array_key_exists('email', $data) && $data['email'] === null) {
-            $object->setEmail(null);
+        elseif (\array_key_exists('email', $data)) {
+            $object->email = null;
         }
         if (\array_key_exists('phone', $data) && $data['phone'] !== null) {
-            $object->setPhone($data['phone']);
+            $object->phone = $data['phone'];
         }
-        elseif (\array_key_exists('phone', $data) && $data['phone'] === null) {
-            $object->setPhone(null);
+        elseif (\array_key_exists('phone', $data)) {
+            $object->phone = null;
         }
         if (\array_key_exists('address', $data) && $data['address'] !== null) {
-            $object->setAddress($this->denormalizer->denormalize($data['address'], \Venne\OpenAPI\Model\SessionPersonDetailsAddress::class, 'json', $context));
+            $object->address = $this->denormalizer->denormalize($data['address'], \Venne\OpenAPI\Model\SessionAddress::class, 'json', $context);
         }
-        elseif (\array_key_exists('address', $data) && $data['address'] === null) {
-            $object->setAddress(null);
+        elseif (\array_key_exists('address', $data)) {
+            $object->address = null;
         }
         return $object;
     }
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['first_name'] = $data->getFirstName();
-        $dataArray['last_name'] = $data->getLastName();
-        $dataArray['date_of_birth'] = $data->getDateOfBirth();
-        $dataArray['email'] = $data->getEmail();
-        $dataArray['phone'] = $data->getPhone();
-        $dataArray['address'] = $data->getAddress() === null ? null : new \Venne\OpenAPI\Runtime\JsonObject($this->normalizer->normalize($data->getAddress(), 'json', $context));
+        if (!array_key_exists('firstName', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Venne\OpenAPI\Model\SessionPersonDetails::class, 'firstName');
+        }
+        $dataArray['first_name'] = $data->firstName;
+        if (!array_key_exists('lastName', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Venne\OpenAPI\Model\SessionPersonDetails::class, 'lastName');
+        }
+        $dataArray['last_name'] = $data->lastName;
+        if (!array_key_exists('dateOfBirth', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Venne\OpenAPI\Model\SessionPersonDetails::class, 'dateOfBirth');
+        }
+        $dataArray['date_of_birth'] = $data->dateOfBirth;
+        if (!array_key_exists('email', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Venne\OpenAPI\Model\SessionPersonDetails::class, 'email');
+        }
+        $dataArray['email'] = $data->email;
+        if (!array_key_exists('phone', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Venne\OpenAPI\Model\SessionPersonDetails::class, 'phone');
+        }
+        $dataArray['phone'] = $data->phone;
+        if (!array_key_exists('address', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Venne\OpenAPI\Model\SessionPersonDetails::class, 'address');
+        }
+        $normalized = $data->address === null ? null : $this->normalizer->normalize($data->address, 'json', $context);
+        $dataArray['address'] = \is_iterable($normalized) ? new \Venne\OpenAPI\Runtime\JsonObject($normalized) : $normalized;
         return $dataArray;
     }
     public function getSupportedTypes(?string $format = null): array

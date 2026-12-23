@@ -11,34 +11,24 @@ final class VerifySessions
     }
 
     /**
-     * Creates a verification session, a hosted page where a person completes one of your flows.
+     * Create a verification session
      *
+     * Creates a verification session, a hosted page where a person completes one of your flows.
      * | Send | For |
      * |---|---|
      * | `account_id` | Someone you've checked before. The session uses the account's details. To change them, use [Update an account](/api/v2/update-account). |
      * | `email` | Someone new. Add `first_name`, `last_name` and `date_of_birth` if you have them, and the person's evidence is checked against them. |
-     *
      * Returns the verification session. Send the person to its `url`. A closed account can't start a session. [Reopen it](/api/v2/reopen-account) first.
-     *
      * A person can have one session at a time per flow. A session stops counting once it has a result or expires. To start again sooner, [cancel it](/api/v2/cancel-verification-session) first.
-     *
      * ### Accounts
-     *
      * Every session belongs to an account. A session you create with `account_id` belongs to that account.
-     *
      * For someone new, Venne creates an account from the details you send, which you use to check their risk, monitor them and verify them again. When they finish, any detail the account is missing is filled in from their verified evidence. Details already on the account don't change.
-     *
      * Use the session's `account_id` for the person's later sessions. A session without it creates another account.
-     *
      * ### Branding
-     *
      * A session shows the flow's team name and logo. To change them for this session, send `team_name` or `logo_id`. Both need custom branding on your plan.
-     *
      * ### Sandbox
-     *
      * A sandbox secret key needs a sandbox flow. Create one in your sandbox dashboard and send its ID. A tag on `email` decides how the session ends. See [Sandbox mode](/sandbox#verification-sessions).
      * @param \Venne\OpenAPI\Model\CreateSessionRequest $requestBody
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
      * @throws \Venne\OpenAPI\Exception\CreateVerificationSessionUnauthorizedException
      * @throws \Venne\OpenAPI\Exception\CreateVerificationSessionForbiddenException
      * @throws \Venne\OpenAPI\Exception\CreateVerificationSessionMethodNotAllowedException
@@ -47,19 +37,20 @@ final class VerifySessions
      * @throws \Venne\OpenAPI\Exception\CreateVerificationSessionUnprocessableEntityException
      * @throws \Venne\OpenAPI\Exception\CreateVerificationSessionTooManyRequestsException
      * @throws \Venne\OpenAPI\Exception\CreateVerificationSessionServiceUnavailableException
+     * @throws \Venne\OpenAPI\Exception\BadResponseException
      *
-     * @return ($fetch is 'object' ? null|\Venne\OpenAPI\Model\CreateSessionResponse : \Psr\Http\Message\ResponseInterface)
+     * @return \Venne\OpenAPI\Model\CreateSessionResponse
      */
-    public function create(\Venne\OpenAPI\Model\CreateSessionRequest $requestBody, string $fetch = \Venne\OpenAPI\Client::FETCH_OBJECT)
+    public function create(\Venne\OpenAPI\Model\CreateSessionRequest $requestBody)
     {
-        return ($this->client)()->createVerificationSession($requestBody, $fetch);
+        return ($this->client)()->createVerificationSession($requestBody);
     }
 
     /**
+     * List verification sessions
+     *
      * Lists your verification sessions, newest first, leaving out erased ones.
-     *
      * Filters can be combined.
-     *
      * Returns a dictionary with a `data` property that contains up to `limit` verification sessions. To get the next page, send `next_cursor` as `cursor`. See [Pagination](/pagination).
      * @param array{
      *    "account_id"?: string, //Only return sessions for this account. The ID of the account, prefixed with `acc_`.
@@ -68,48 +59,49 @@ final class VerifySessions
      *    "status"?: string, //Only return sessions with this `status`.
      *    "created_at[gte]"?: string, //Only return sessions created at or after this time, in ISO 8601 with a time zone.
      *    "created_at[lt]"?: string, //Only return sessions created before this time, in ISO 8601 with a time zone.
-     *    "limit"?: float, //A limit on the number of sessions to return, between 1 and 100. Defaults to 10.
+     *    "limit"?: int|float, //A limit on the number of sessions to return, between 1 and 100. Defaults to 10.
      *    "cursor"?: string, //The `next_cursor` from the page before. Leave it out for the first page.
      * } $queryParameters
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
      * @throws \Venne\OpenAPI\Exception\ListVerificationSessionsUnauthorizedException
      * @throws \Venne\OpenAPI\Exception\ListVerificationSessionsForbiddenException
      * @throws \Venne\OpenAPI\Exception\ListVerificationSessionsUnprocessableEntityException
      * @throws \Venne\OpenAPI\Exception\ListVerificationSessionsTooManyRequestsException
      * @throws \Venne\OpenAPI\Exception\ListVerificationSessionsServiceUnavailableException
+     * @throws \Venne\OpenAPI\Exception\BadResponseException
      *
-     * @return ($fetch is 'object' ? null|\Venne\OpenAPI\Model\ListSessionsResponse : \Psr\Http\Message\ResponseInterface)
+     * @return \Venne\OpenAPI\Model\ListSessionsResponse
      */
-    public function list(array $queryParameters = [], string $fetch = \Venne\OpenAPI\Client::FETCH_OBJECT)
+    public function list(array $queryParameters = [])
     {
-        return ($this->client)()->listVerificationSessions($queryParameters, $fetch);
+        return ($this->client)()->listVerificationSessions($queryParameters);
     }
 
     /**
-     * Retrieves the details of a verification session you created.
+     * Retrieve a verification session
      *
+     * Retrieves the details of a verification session you created.
      * Returns the verification session. An erased session returns its `id` with `deleted` set to `true`.
      * @param string $id The ID of the verification session, prefixed with `vs_`.
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
      * @throws \Venne\OpenAPI\Exception\GetVerificationSessionUnauthorizedException
      * @throws \Venne\OpenAPI\Exception\GetVerificationSessionForbiddenException
      * @throws \Venne\OpenAPI\Exception\GetVerificationSessionNotFoundException
      * @throws \Venne\OpenAPI\Exception\GetVerificationSessionTooManyRequestsException
      * @throws \Venne\OpenAPI\Exception\GetVerificationSessionServiceUnavailableException
+     * @throws \Venne\OpenAPI\Exception\BadResponseException
      *
-     * @return ($fetch is 'object' ? null|\Venne\OpenAPI\Model\RetrieveSessionResponse : \Psr\Http\Message\ResponseInterface)
+     * @return \Venne\OpenAPI\Model\RetrieveSessionResponse
      */
-    public function get(string $id, string $fetch = \Venne\OpenAPI\Client::FETCH_OBJECT)
+    public function get(string $id)
     {
-        return ($this->client)()->getVerificationSession($id, $fetch);
+        return ($this->client)()->getVerificationSession($id);
     }
 
     /**
-     * Cancels a verification session, so the person can no longer complete it.
+     * Cancel a verification session
      *
+     * Cancels a verification session, so the person can no longer complete it.
      * Returns the cancelled verification session. Only a session that's `IN_PROGRESS` or `EXPIRED` can be cancelled.
      * @param string $id The ID of the verification session, prefixed with `vs_`.
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
      * @throws \Venne\OpenAPI\Exception\CancelVerificationSessionUnauthorizedException
      * @throws \Venne\OpenAPI\Exception\CancelVerificationSessionForbiddenException
      * @throws \Venne\OpenAPI\Exception\CancelVerificationSessionNotFoundException
@@ -118,21 +110,22 @@ final class VerifySessions
      * @throws \Venne\OpenAPI\Exception\CancelVerificationSessionUnprocessableEntityException
      * @throws \Venne\OpenAPI\Exception\CancelVerificationSessionTooManyRequestsException
      * @throws \Venne\OpenAPI\Exception\CancelVerificationSessionServiceUnavailableException
+     * @throws \Venne\OpenAPI\Exception\BadResponseException
      *
-     * @return ($fetch is 'object' ? null|\Venne\OpenAPI\Model\RetrieveSessionResponse : \Psr\Http\Message\ResponseInterface)
+     * @return \Venne\OpenAPI\Model\RetrieveSessionResponse
      */
-    public function cancel(string $id, string $fetch = \Venne\OpenAPI\Client::FETCH_OBJECT)
+    public function cancel(string $id)
     {
-        return ($this->client)()->cancelVerificationSession($id, $fetch);
+        return ($this->client)()->cancelVerificationSession($id);
     }
 
     /**
-     * Records your team's decision on a verification session in `REVIEW`.
+     * Review a verification session
      *
+     * Records your team's decision on a verification session in `REVIEW`.
      * Returns the verification session, with your decision in `review_outcome`. Only a session in `REVIEW` can be reviewed, and a decision can't be changed.
      * @param string $id The ID of the verification session, prefixed with `vs_`.
      * @param \Venne\OpenAPI\Model\ReviewSessionRequest $requestBody
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
      * @throws \Venne\OpenAPI\Exception\ReviewVerificationSessionUnauthorizedException
      * @throws \Venne\OpenAPI\Exception\ReviewVerificationSessionForbiddenException
      * @throws \Venne\OpenAPI\Exception\ReviewVerificationSessionNotFoundException
@@ -141,20 +134,21 @@ final class VerifySessions
      * @throws \Venne\OpenAPI\Exception\ReviewVerificationSessionUnprocessableEntityException
      * @throws \Venne\OpenAPI\Exception\ReviewVerificationSessionTooManyRequestsException
      * @throws \Venne\OpenAPI\Exception\ReviewVerificationSessionServiceUnavailableException
+     * @throws \Venne\OpenAPI\Exception\BadResponseException
      *
-     * @return ($fetch is 'object' ? null|\Venne\OpenAPI\Model\RetrieveSessionResponse : \Psr\Http\Message\ResponseInterface)
+     * @return \Venne\OpenAPI\Model\RetrieveSessionResponse
      */
-    public function review(string $id, \Venne\OpenAPI\Model\ReviewSessionRequest $requestBody, string $fetch = \Venne\OpenAPI\Client::FETCH_OBJECT)
+    public function review(string $id, \Venne\OpenAPI\Model\ReviewSessionRequest $requestBody)
     {
-        return ($this->client)()->reviewVerificationSession($id, $requestBody, $fetch);
+        return ($this->client)()->reviewVerificationSession($id, $requestBody);
     }
 
     /**
-     * Restarts a verification session from the beginning, so the person can go through the flow again.
+     * Restart a verification session
      *
+     * Restarts a verification session from the beginning, so the person can go through the flow again.
      * Returns the restarted verification session. Venne emails the person a link to start again. A session that's verified, cancelled, blocked or reviewed can't be restarted.
      * @param string $id The ID of the verification session, prefixed with `vs_`.
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
      * @throws \Venne\OpenAPI\Exception\RestartVerificationSessionUnauthorizedException
      * @throws \Venne\OpenAPI\Exception\RestartVerificationSessionForbiddenException
      * @throws \Venne\OpenAPI\Exception\RestartVerificationSessionNotFoundException
@@ -163,23 +157,23 @@ final class VerifySessions
      * @throws \Venne\OpenAPI\Exception\RestartVerificationSessionUnprocessableEntityException
      * @throws \Venne\OpenAPI\Exception\RestartVerificationSessionTooManyRequestsException
      * @throws \Venne\OpenAPI\Exception\RestartVerificationSessionServiceUnavailableException
+     * @throws \Venne\OpenAPI\Exception\BadResponseException
      *
-     * @return ($fetch is 'object' ? null|\Venne\OpenAPI\Model\RetrieveSessionResponse : \Psr\Http\Message\ResponseInterface)
+     * @return \Venne\OpenAPI\Model\RetrieveSessionResponse
      */
-    public function restart(string $id, string $fetch = \Venne\OpenAPI\Client::FETCH_OBJECT)
+    public function restart(string $id)
     {
-        return ($this->client)()->restartVerificationSession($id, $fetch);
+        return ($this->client)()->restartVerificationSession($id);
     }
 
     /**
+     * Share a verification session
+     *
      * Creates a link to a verification session's results page.
-     *
      * Anyone with the link can open it without signing in, until `expires_at` or until the session is erased.
-     *
      * Returns the share link.
      * @param string $id The ID of the verification session, prefixed with `vs_`.
      * @param null|\Venne\OpenAPI\Model\ShareSessionRequest $requestBody
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
      * @throws \Venne\OpenAPI\Exception\ShareVerificationSessionUnauthorizedException
      * @throws \Venne\OpenAPI\Exception\ShareVerificationSessionForbiddenException
      * @throws \Venne\OpenAPI\Exception\ShareVerificationSessionNotFoundException
@@ -188,11 +182,12 @@ final class VerifySessions
      * @throws \Venne\OpenAPI\Exception\ShareVerificationSessionUnprocessableEntityException
      * @throws \Venne\OpenAPI\Exception\ShareVerificationSessionTooManyRequestsException
      * @throws \Venne\OpenAPI\Exception\ShareVerificationSessionServiceUnavailableException
+     * @throws \Venne\OpenAPI\Exception\BadResponseException
      *
-     * @return ($fetch is 'object' ? null|\Venne\OpenAPI\Model\ShareSessionResponse : \Psr\Http\Message\ResponseInterface)
+     * @return \Venne\OpenAPI\Model\ShareSessionResponse
      */
-    public function share(string $id, ?\Venne\OpenAPI\Model\ShareSessionRequest $requestBody = null, string $fetch = \Venne\OpenAPI\Client::FETCH_OBJECT)
+    public function share(string $id, ?\Venne\OpenAPI\Model\ShareSessionRequest $requestBody = null)
     {
-        return ($this->client)()->shareVerificationSession($id, $requestBody, $fetch);
+        return ($this->client)()->shareVerificationSession($id, $requestBody);
     }
 }

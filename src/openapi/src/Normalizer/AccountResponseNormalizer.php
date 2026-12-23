@@ -29,120 +29,171 @@ class AccountResponseNormalizer implements DenormalizerInterface, NormalizerInte
     {
         $object = new \Venne\OpenAPI\Model\AccountResponse();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Venne\OpenAPI\Model\AccountResponse::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('deleted', $data) && \is_int($data['deleted'])) {
             $data['deleted'] = (bool) $data['deleted'];
         }
         if (\array_key_exists('id', $data)) {
-            $object->setId($data['id']);
+            $object->id = $data['id'];
         }
         if (\array_key_exists('reference_id', $data) && $data['reference_id'] !== null) {
-            $object->setReferenceId($data['reference_id']);
+            $object->referenceId = $data['reference_id'];
         }
-        elseif (\array_key_exists('reference_id', $data) && $data['reference_id'] === null) {
-            $object->setReferenceId(null);
+        elseif (\array_key_exists('reference_id', $data)) {
+            $object->referenceId = null;
         }
         if (\array_key_exists('first_name', $data) && $data['first_name'] !== null) {
-            $object->setFirstName($data['first_name']);
+            $object->firstName = $data['first_name'];
         }
-        elseif (\array_key_exists('first_name', $data) && $data['first_name'] === null) {
-            $object->setFirstName(null);
+        elseif (\array_key_exists('first_name', $data)) {
+            $object->firstName = null;
         }
         if (\array_key_exists('last_name', $data) && $data['last_name'] !== null) {
-            $object->setLastName($data['last_name']);
+            $object->lastName = $data['last_name'];
         }
-        elseif (\array_key_exists('last_name', $data) && $data['last_name'] === null) {
-            $object->setLastName(null);
+        elseif (\array_key_exists('last_name', $data)) {
+            $object->lastName = null;
         }
         if (\array_key_exists('date_of_birth', $data) && $data['date_of_birth'] !== null) {
-            $object->setDateOfBirth($data['date_of_birth']);
+            $object->dateOfBirth = $data['date_of_birth'];
         }
-        elseif (\array_key_exists('date_of_birth', $data) && $data['date_of_birth'] === null) {
-            $object->setDateOfBirth(null);
+        elseif (\array_key_exists('date_of_birth', $data)) {
+            $object->dateOfBirth = null;
         }
         if (\array_key_exists('email', $data) && $data['email'] !== null) {
-            $object->setEmail($data['email']);
+            $object->email = $data['email'];
         }
-        elseif (\array_key_exists('email', $data) && $data['email'] === null) {
-            $object->setEmail(null);
+        elseif (\array_key_exists('email', $data)) {
+            $object->email = null;
         }
         if (\array_key_exists('phone', $data) && $data['phone'] !== null) {
-            $object->setPhone($data['phone']);
+            $object->phone = $data['phone'];
         }
-        elseif (\array_key_exists('phone', $data) && $data['phone'] === null) {
-            $object->setPhone(null);
+        elseif (\array_key_exists('phone', $data)) {
+            $object->phone = null;
         }
         if (\array_key_exists('address', $data) && $data['address'] !== null) {
-            $object->setAddress($this->denormalizer->denormalize($data['address'], \Venne\OpenAPI\Model\AccountResponseAddress::class, 'json', $context));
+            $object->address = $this->denormalizer->denormalize($data['address'], \Venne\OpenAPI\Model\PublicAddress::class, 'json', $context);
         }
-        elseif (\array_key_exists('address', $data) && $data['address'] === null) {
-            $object->setAddress(null);
+        elseif (\array_key_exists('address', $data)) {
+            $object->address = null;
         }
         if (\array_key_exists('face_scan_id', $data) && $data['face_scan_id'] !== null) {
-            $object->setFaceScanId($data['face_scan_id']);
+            $object->faceScanId = $data['face_scan_id'];
         }
-        elseif (\array_key_exists('face_scan_id', $data) && $data['face_scan_id'] === null) {
-            $object->setFaceScanId(null);
+        elseif (\array_key_exists('face_scan_id', $data)) {
+            $object->faceScanId = null;
         }
         if (\array_key_exists('monitoring', $data)) {
-            $object->setMonitoring($this->denormalizer->denormalize($data['monitoring'], \Venne\OpenAPI\Model\AccountMonitoring::class, 'json', $context));
+            $object->monitoring = $this->denormalizer->denormalize($data['monitoring'], \Venne\OpenAPI\Model\AccountMonitoring::class, 'json', $context);
         }
         if (\array_key_exists('created_at', $data)) {
-            $object->setCreatedAt($data['created_at']);
+            $object->createdAt = $data['created_at'];
         }
         if (\array_key_exists('updated_at', $data)) {
-            $object->setUpdatedAt($data['updated_at']);
+            $object->updatedAt = $data['updated_at'];
         }
         if (\array_key_exists('blocked_at', $data) && $data['blocked_at'] !== null) {
-            $object->setBlockedAt($data['blocked_at']);
+            $object->blockedAt = $data['blocked_at'];
         }
-        elseif (\array_key_exists('blocked_at', $data) && $data['blocked_at'] === null) {
-            $object->setBlockedAt(null);
+        elseif (\array_key_exists('blocked_at', $data)) {
+            $object->blockedAt = null;
         }
         if (\array_key_exists('block_details', $data) && $data['block_details'] !== null) {
-            $object->setBlockDetails($this->denormalizer->denormalize($data['block_details'], \Venne\OpenAPI\Model\AccountResponseBlockDetails::class, 'json', $context));
+            $object->blockDetails = $this->denormalizer->denormalize($data['block_details'], \Venne\OpenAPI\Model\AccountBlockDetails::class, 'json', $context);
         }
-        elseif (\array_key_exists('block_details', $data) && $data['block_details'] === null) {
-            $object->setBlockDetails(null);
+        elseif (\array_key_exists('block_details', $data)) {
+            $object->blockDetails = null;
         }
         if (\array_key_exists('closed_at', $data) && $data['closed_at'] !== null) {
-            $object->setClosedAt($data['closed_at']);
+            $object->closedAt = $data['closed_at'];
         }
-        elseif (\array_key_exists('closed_at', $data) && $data['closed_at'] === null) {
-            $object->setClosedAt(null);
+        elseif (\array_key_exists('closed_at', $data)) {
+            $object->closedAt = null;
         }
         if (\array_key_exists('deleted', $data)) {
-            $object->setDeleted($data['deleted']);
+            $object->deleted = $data['deleted'];
         }
         return $object;
     }
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['id'] = $data->getId();
-        $dataArray['reference_id'] = $data->getReferenceId();
-        $dataArray['first_name'] = $data->getFirstName();
-        $dataArray['last_name'] = $data->getLastName();
-        $dataArray['date_of_birth'] = $data->getDateOfBirth();
-        $dataArray['email'] = $data->getEmail();
-        $dataArray['phone'] = $data->getPhone();
-        $dataArray['address'] = $data->getAddress() === null ? null : new \Venne\OpenAPI\Runtime\JsonObject($this->normalizer->normalize($data->getAddress(), 'json', $context));
-        $dataArray['face_scan_id'] = $data->getFaceScanId();
-        $dataArray['monitoring'] = $data->getMonitoring() === null ? null : new \Venne\OpenAPI\Runtime\JsonObject($this->normalizer->normalize($data->getMonitoring(), 'json', $context));
-        $dataArray['created_at'] = $data->getCreatedAt();
-        $dataArray['updated_at'] = $data->getUpdatedAt();
-        $dataArray['blocked_at'] = $data->getBlockedAt();
-        $dataArray['block_details'] = $data->getBlockDetails() === null ? null : new \Venne\OpenAPI\Runtime\JsonObject($this->normalizer->normalize($data->getBlockDetails(), 'json', $context));
-        $dataArray['closed_at'] = $data->getClosedAt();
-        if ($data->isInitialized('deleted') && null !== $data->getDeleted()) {
-            $dataArray['deleted'] = $data->getDeleted();
+        if (!array_key_exists('id', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Venne\OpenAPI\Model\AccountResponse::class, 'id');
+        }
+        $dataArray['id'] = $data->id;
+        if (!array_key_exists('referenceId', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Venne\OpenAPI\Model\AccountResponse::class, 'referenceId');
+        }
+        $dataArray['reference_id'] = $data->referenceId;
+        if (!array_key_exists('firstName', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Venne\OpenAPI\Model\AccountResponse::class, 'firstName');
+        }
+        $dataArray['first_name'] = $data->firstName;
+        if (!array_key_exists('lastName', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Venne\OpenAPI\Model\AccountResponse::class, 'lastName');
+        }
+        $dataArray['last_name'] = $data->lastName;
+        if (!array_key_exists('dateOfBirth', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Venne\OpenAPI\Model\AccountResponse::class, 'dateOfBirth');
+        }
+        $dataArray['date_of_birth'] = $data->dateOfBirth;
+        if (!array_key_exists('email', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Venne\OpenAPI\Model\AccountResponse::class, 'email');
+        }
+        $dataArray['email'] = $data->email;
+        if (!array_key_exists('phone', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Venne\OpenAPI\Model\AccountResponse::class, 'phone');
+        }
+        $dataArray['phone'] = $data->phone;
+        if (!array_key_exists('address', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Venne\OpenAPI\Model\AccountResponse::class, 'address');
+        }
+        $normalized = $data->address === null ? null : $this->normalizer->normalize($data->address, 'json', $context);
+        $dataArray['address'] = \is_iterable($normalized) ? new \Venne\OpenAPI\Runtime\JsonObject($normalized) : $normalized;
+        if (!array_key_exists('faceScanId', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Venne\OpenAPI\Model\AccountResponse::class, 'faceScanId');
+        }
+        $dataArray['face_scan_id'] = $data->faceScanId;
+        if (!array_key_exists('monitoring', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Venne\OpenAPI\Model\AccountResponse::class, 'monitoring');
+        }
+        $normalized_1 = $data->monitoring === null ? null : $this->normalizer->normalize($data->monitoring, 'json', $context);
+        $dataArray['monitoring'] = \is_iterable($normalized_1) ? new \Venne\OpenAPI\Runtime\JsonObject($normalized_1) : $normalized_1;
+        if (!array_key_exists('createdAt', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Venne\OpenAPI\Model\AccountResponse::class, 'createdAt');
+        }
+        $dataArray['created_at'] = $data->createdAt;
+        if (!array_key_exists('updatedAt', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Venne\OpenAPI\Model\AccountResponse::class, 'updatedAt');
+        }
+        $dataArray['updated_at'] = $data->updatedAt;
+        if (!array_key_exists('blockedAt', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Venne\OpenAPI\Model\AccountResponse::class, 'blockedAt');
+        }
+        $dataArray['blocked_at'] = $data->blockedAt;
+        if (!array_key_exists('blockDetails', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Venne\OpenAPI\Model\AccountResponse::class, 'blockDetails');
+        }
+        $normalized_2 = $data->blockDetails === null ? null : $this->normalizer->normalize($data->blockDetails, 'json', $context);
+        $dataArray['block_details'] = \is_iterable($normalized_2) ? new \Venne\OpenAPI\Runtime\JsonObject($normalized_2) : $normalized_2;
+        if (!array_key_exists('closedAt', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Venne\OpenAPI\Model\AccountResponse::class, 'closedAt');
+        }
+        $dataArray['closed_at'] = $data->closedAt;
+        if (array_key_exists('deleted', get_object_vars($data)) && null !== ($data->deleted ?? null)) {
+            $dataArray['deleted'] = $data->deleted;
         }
         return $dataArray;
     }

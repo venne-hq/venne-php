@@ -5,14 +5,12 @@ namespace Venne\OpenAPI\Endpoint;
 class UploadArtefact extends \Venne\OpenAPI\Runtime\Client\BaseEndpoint implements \Venne\OpenAPI\Runtime\Client\Endpoint
 {
     /**
+     * Upload an artefact
+     *
      * Uploads a file, so you can send its ID in other requests.
-     *
      * Send the `file` and its `purpose` as `multipart/form-data`. The file is checked as it's uploaded. A file that can't be used fails here, not in a later request.
-     *
      * Returns the artefact.
-     *
      * ### Expiry
-     *
      * An artefact is deleted 24 hours after it's created, unless an account keeps it.
      * @param \Venne\OpenAPI\Model\ArtefactsPostBody $requestBody
      */
@@ -29,33 +27,10 @@ class UploadArtefact extends \Venne\OpenAPI\Runtime\Client\BaseEndpoint implemen
     {
         return '/artefacts';
     }
-    public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer, $streamFactory = null): array
+    public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer): array
     {
         if ($this->body instanceof \Venne\OpenAPI\Model\ArtefactsPostBody) {
-            $bodyBuilder = new \Http\Message\MultipartStream\MultipartStreamBuilder($streamFactory);
-            $formParameters = $serializer->normalize($this->body, 'json');
-            $partOptions = ['file' => ['filename' => 'file']];
-            foreach ($formParameters as $key => $value) {
-                $value = is_int($value) ? (string) $value : $value;
-                $value = is_bool($value) ? $value ? 'true' : 'false' : $value;
-                if (is_array($value) || $value instanceof \stdClass) {
-                    $value = $serializer->serialize((array) $value, 'json');
-                }
-                $resourceOptions = $partOptions[$key] ?? [];
-                if (isset($resourceOptions['filename'])) {
-                    $uri = null;
-                    if ($value instanceof \Psr\Http\Message\StreamInterface) {
-                        $uri = $value->getMetadata('uri');
-                    } elseif (is_resource($value)) {
-                        $uri = stream_get_meta_data($value)['uri'] ?? null;
-                    }
-                    if (is_string($uri) && is_file($uri)) {
-                        unset($resourceOptions['filename']);
-                    }
-                }
-                $bodyBuilder->addResource($key, $value, $resourceOptions);
-            }
-            return [['Content-Type' => ['multipart/form-data; boundary="' . ($bodyBuilder->getBoundary() . '"')]], $bodyBuilder->build()];
+            return $this->getMultipartEncodedBody($serializer, ['file' => ['filename' => 'file']]);
         }
         return [[], null];
     }
@@ -72,37 +47,47 @@ class UploadArtefact extends \Venne\OpenAPI\Runtime\Client\BaseEndpoint implemen
      * @throws \Venne\OpenAPI\Exception\UploadArtefactUnprocessableEntityException
      * @throws \Venne\OpenAPI\Exception\UploadArtefactTooManyRequestsException
      * @throws \Venne\OpenAPI\Exception\UploadArtefactServiceUnavailableException
+     * @throws \Venne\OpenAPI\Exception\BadResponseException
      *
-     * @return null|\Venne\OpenAPI\Model\ArtefactResponse
+     * @return \Venne\OpenAPI\Model\ArtefactResponse
      */
-    protected function transformResponseBody(\Psr\Http\Message\ResponseInterface $response, \Symfony\Component\Serializer\SerializerInterface $serializer, ?string $contentType = null)
+    protected function transformResponseBody(\Symfony\Contracts\HttpClient\ResponseInterface $response, \Symfony\Component\Serializer\SerializerInterface $serializer, ?string $contentType = null)
     {
         $status = $response->getStatusCode();
-        $body = (string) $response->getBody();
-        if (is_null($contentType) === false && (201 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
-            return $serializer->deserialize($body, 'Venne\OpenAPI\Model\ArtefactResponse', 'json');
+        $body = $response->getContent(false);
+        if ($contentType !== null && (201 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
+            return $this->deserializeResponse($serializer, $body, 'Venne\OpenAPI\Model\ArtefactResponse', 'json');
         }
-        if (is_null($contentType) === false && (401 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
-            throw new \Venne\OpenAPI\Exception\UploadArtefactUnauthorizedException($serializer->deserialize($body, 'Venne\OpenAPI\Model\HttpErrorBody', 'json'), $response);
+        if ($contentType !== null && (401 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
+            throw new \Venne\OpenAPI\Exception\UploadArtefactUnauthorizedException($this->deserializeResponse($serializer, $body, 'Venne\OpenAPI\Model\HttpErrorBody', 'json'), $response);
         }
-        if (is_null($contentType) === false && (403 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
-            throw new \Venne\OpenAPI\Exception\UploadArtefactForbiddenException($serializer->deserialize($body, 'Venne\OpenAPI\Model\HttpErrorBody', 'json'), $response);
+        if ($contentType !== null && (403 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
+            throw new \Venne\OpenAPI\Exception\UploadArtefactForbiddenException($this->deserializeResponse($serializer, $body, 'Venne\OpenAPI\Model\HttpErrorBody', 'json'), $response);
         }
-        if (is_null($contentType) === false && (405 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
-            throw new \Venne\OpenAPI\Exception\UploadArtefactMethodNotAllowedException($serializer->deserialize($body, 'Venne\OpenAPI\Model\HttpErrorBody', 'json'), $response);
+        if ($contentType !== null && (405 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
+            throw new \Venne\OpenAPI\Exception\UploadArtefactMethodNotAllowedException($this->deserializeResponse($serializer, $body, 'Venne\OpenAPI\Model\HttpErrorBody', 'json'), $response);
         }
-        if (is_null($contentType) === false && (422 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
-            throw new \Venne\OpenAPI\Exception\UploadArtefactUnprocessableEntityException($serializer->deserialize($body, 'Venne\OpenAPI\Model\HttpErrorBody', 'json'), $response);
+        if ($contentType !== null && (422 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
+            throw new \Venne\OpenAPI\Exception\UploadArtefactUnprocessableEntityException($this->deserializeResponse($serializer, $body, 'Venne\OpenAPI\Model\HttpErrorBody', 'json'), $response);
         }
-        if (is_null($contentType) === false && (429 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
-            throw new \Venne\OpenAPI\Exception\UploadArtefactTooManyRequestsException($serializer->deserialize($body, 'Venne\OpenAPI\Model\HttpErrorBody', 'json'), $response);
+        if ($contentType !== null && (429 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
+            throw new \Venne\OpenAPI\Exception\UploadArtefactTooManyRequestsException($this->deserializeResponse($serializer, $body, 'Venne\OpenAPI\Model\HttpErrorBody', 'json'), $response);
         }
-        if (is_null($contentType) === false && (503 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
-            throw new \Venne\OpenAPI\Exception\UploadArtefactServiceUnavailableException($serializer->deserialize($body, 'Venne\OpenAPI\Model\HttpErrorBody', 'json'), $response);
+        if ($contentType !== null && (503 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
+            throw new \Venne\OpenAPI\Exception\UploadArtefactServiceUnavailableException($this->deserializeResponse($serializer, $body, 'Venne\OpenAPI\Model\HttpErrorBody', 'json'), $response);
         }
+        throw new \Venne\OpenAPI\Exception\BadResponseException($status, $body, $response);
     }
     public function getAuthenticationScopes(): array
     {
-        return ['bearerAuth'];
+        return [['bearerAuth']];
+    }
+    public function getFetchMode(): string
+    {
+        return \Jane\Component\OpenApiRuntime\Client\FetchMode::Eager->value;
+    }
+    public function getTargetClass(): ?string
+    {
+        return null;
     }
 }

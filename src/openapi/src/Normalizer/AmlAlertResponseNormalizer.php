@@ -29,58 +29,86 @@ class AmlAlertResponseNormalizer implements DenormalizerInterface, NormalizerInt
     {
         $object = new \Venne\OpenAPI\Model\AmlAlertResponse();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Venne\OpenAPI\Model\AmlAlertResponse::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('id', $data)) {
-            $object->setId($data['id']);
+            $object->id = $data['id'];
         }
         if (\array_key_exists('source', $data)) {
-            $object->setSource($data['source']);
+            $object->source = $data['source'];
         }
         if (\array_key_exists('status', $data)) {
-            $object->setStatus($data['status']);
+            $object->status = $data['status'];
         }
         if (\array_key_exists('account_id', $data)) {
-            $object->setAccountId($data['account_id']);
+            $object->accountId = $data['account_id'];
         }
         if (\array_key_exists('matches', $data)) {
             $values = [];
             foreach ($data['matches'] as $value) {
                 $values[] = $this->denormalizer->denormalize($value, \Venne\OpenAPI\Model\AlertMatch::class, 'json', $context);
             }
-            $object->setMatches($values);
+            $object->matches = $values;
         }
         if (\array_key_exists('created_at', $data)) {
-            $object->setCreatedAt($data['created_at']);
+            $object->createdAt = $data['created_at'];
         }
         if (\array_key_exists('reviewed_at', $data) && $data['reviewed_at'] !== null) {
-            $object->setReviewedAt($data['reviewed_at']);
+            $object->reviewedAt = $data['reviewed_at'];
         }
-        elseif (\array_key_exists('reviewed_at', $data) && $data['reviewed_at'] === null) {
-            $object->setReviewedAt(null);
+        elseif (\array_key_exists('reviewed_at', $data)) {
+            $object->reviewedAt = null;
         }
         return $object;
     }
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['id'] = $data->getId();
-        $dataArray['source'] = $data->getSource();
-        $dataArray['status'] = $data->getStatus();
-        $dataArray['account_id'] = $data->getAccountId();
-        $values = [];
-        foreach ($data->getMatches() as $value) {
-            $values[] = $value === null ? null : new \Venne\OpenAPI\Runtime\JsonObject($this->normalizer->normalize($value, 'json', $context));
+        if (!array_key_exists('id', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Venne\OpenAPI\Model\AmlAlertResponse::class, 'id');
+        }
+        $dataArray['id'] = $data->id;
+        if (!array_key_exists('source', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Venne\OpenAPI\Model\AmlAlertResponse::class, 'source');
+        }
+        $dataArray['source'] = $data->source;
+        if (!array_key_exists('status', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Venne\OpenAPI\Model\AmlAlertResponse::class, 'status');
+        }
+        $dataArray['status'] = $data->status;
+        if (!array_key_exists('accountId', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Venne\OpenAPI\Model\AmlAlertResponse::class, 'accountId');
+        }
+        $dataArray['account_id'] = $data->accountId;
+        if (!array_key_exists('matches', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Venne\OpenAPI\Model\AmlAlertResponse::class, 'matches');
+        }
+        $values = null;
+        if (null !== $data->matches) {
+            $values = [];
+            foreach ($data->matches as $value) {
+                $normalized = $value === null ? null : $this->normalizer->normalize($value, 'json', $context);
+                $values[] = \is_iterable($normalized) ? new \Venne\OpenAPI\Runtime\JsonObject($normalized) : $normalized;
+            }
         }
         $dataArray['matches'] = $values;
-        $dataArray['created_at'] = $data->getCreatedAt();
-        $dataArray['reviewed_at'] = $data->getReviewedAt();
+        if (!array_key_exists('createdAt', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Venne\OpenAPI\Model\AmlAlertResponse::class, 'createdAt');
+        }
+        $dataArray['created_at'] = $data->createdAt;
+        if (!array_key_exists('reviewedAt', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Venne\OpenAPI\Model\AmlAlertResponse::class, 'reviewedAt');
+        }
+        $dataArray['reviewed_at'] = $data->reviewedAt;
         return $dataArray;
     }
     public function getSupportedTypes(?string $format = null): array

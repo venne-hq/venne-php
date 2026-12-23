@@ -29,100 +29,108 @@ class CreateSessionRequestNormalizer implements DenormalizerInterface, Normalize
     {
         $object = new \Venne\OpenAPI\Model\CreateSessionRequest();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Venne\OpenAPI\Model\CreateSessionRequest::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('flow_id', $data)) {
-            $object->setFlowId($data['flow_id']);
+            $object->flowId = $data['flow_id'];
         }
         if (\array_key_exists('account_id', $data)) {
-            $object->setAccountId($data['account_id']);
+            $object->accountId = $data['account_id'];
         }
         if (\array_key_exists('reference_id', $data)) {
-            $object->setReferenceId($data['reference_id']);
+            $object->referenceId = $data['reference_id'];
         }
         if (\array_key_exists('first_name', $data)) {
-            $object->setFirstName($data['first_name']);
+            $object->firstName = $data['first_name'];
         }
         if (\array_key_exists('last_name', $data)) {
-            $object->setLastName($data['last_name']);
+            $object->lastName = $data['last_name'];
         }
         if (\array_key_exists('date_of_birth', $data)) {
-            $object->setDateOfBirth($data['date_of_birth']);
+            $object->dateOfBirth = $data['date_of_birth'];
         }
         if (\array_key_exists('email', $data)) {
-            $object->setEmail($data['email']);
+            $object->email = $data['email'];
         }
         if (\array_key_exists('phone', $data)) {
-            $object->setPhone($data['phone']);
+            $object->phone = $data['phone'];
         }
         if (\array_key_exists('address', $data)) {
-            $object->setAddress($this->denormalizer->denormalize($data['address'], \Venne\OpenAPI\Model\AddressParams::class, 'json', $context));
+            $object->address = $this->denormalizer->denormalize($data['address'], \Venne\OpenAPI\Model\AddressParams::class, 'json', $context);
         }
         if (\array_key_exists('face_scan_id', $data)) {
-            $object->setFaceScanId($data['face_scan_id']);
+            $object->faceScanId = $data['face_scan_id'];
         }
         if (\array_key_exists('redirect_urls', $data)) {
-            $object->setRedirectUrls($this->denormalizer->denormalize($data['redirect_urls'], \Venne\OpenAPI\Model\SessionRedirectUrls::class, 'json', $context));
+            $object->redirectUrls = $this->denormalizer->denormalize($data['redirect_urls'], \Venne\OpenAPI\Model\SessionRedirectUrls::class, 'json', $context);
         }
         if (\array_key_exists('team_name', $data)) {
-            $object->setTeamName($data['team_name']);
+            $object->teamName = $data['team_name'];
         }
         if (\array_key_exists('logo_id', $data)) {
-            $object->setLogoId($data['logo_id']);
+            $object->logoId = $data['logo_id'];
         }
         if (\array_key_exists('expires_at', $data)) {
-            $object->setExpiresAt($data['expires_at']);
+            $object->expiresAt = $data['expires_at'];
         }
         return $object;
     }
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['flow_id'] = $data->getFlowId();
-        if ($data->isInitialized('accountId') && null !== $data->getAccountId()) {
-            $dataArray['account_id'] = $data->getAccountId();
+        if (!array_key_exists('flowId', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Venne\OpenAPI\Model\CreateSessionRequest::class, 'flowId');
         }
-        if ($data->isInitialized('referenceId') && null !== $data->getReferenceId()) {
-            $dataArray['reference_id'] = $data->getReferenceId();
+        $dataArray['flow_id'] = $data->flowId;
+        if (array_key_exists('accountId', get_object_vars($data)) && null !== ($data->accountId ?? null)) {
+            $dataArray['account_id'] = $data->accountId;
         }
-        if ($data->isInitialized('firstName') && null !== $data->getFirstName()) {
-            $dataArray['first_name'] = $data->getFirstName();
+        if (array_key_exists('referenceId', get_object_vars($data)) && null !== ($data->referenceId ?? null)) {
+            $dataArray['reference_id'] = $data->referenceId;
         }
-        if ($data->isInitialized('lastName') && null !== $data->getLastName()) {
-            $dataArray['last_name'] = $data->getLastName();
+        if (array_key_exists('firstName', get_object_vars($data)) && null !== ($data->firstName ?? null)) {
+            $dataArray['first_name'] = $data->firstName;
         }
-        if ($data->isInitialized('dateOfBirth') && null !== $data->getDateOfBirth()) {
-            $dataArray['date_of_birth'] = $data->getDateOfBirth();
+        if (array_key_exists('lastName', get_object_vars($data)) && null !== ($data->lastName ?? null)) {
+            $dataArray['last_name'] = $data->lastName;
         }
-        if ($data->isInitialized('email') && null !== $data->getEmail()) {
-            $dataArray['email'] = $data->getEmail();
+        if (array_key_exists('dateOfBirth', get_object_vars($data)) && null !== ($data->dateOfBirth ?? null)) {
+            $dataArray['date_of_birth'] = $data->dateOfBirth;
         }
-        if ($data->isInitialized('phone') && null !== $data->getPhone()) {
-            $dataArray['phone'] = $data->getPhone();
+        if (array_key_exists('email', get_object_vars($data)) && null !== ($data->email ?? null)) {
+            $dataArray['email'] = $data->email;
         }
-        if ($data->isInitialized('address') && null !== $data->getAddress()) {
-            $dataArray['address'] = $data->getAddress() === null ? null : new \Venne\OpenAPI\Runtime\JsonObject($this->normalizer->normalize($data->getAddress(), 'json', $context));
+        if (array_key_exists('phone', get_object_vars($data)) && null !== ($data->phone ?? null)) {
+            $dataArray['phone'] = $data->phone;
         }
-        if ($data->isInitialized('faceScanId') && null !== $data->getFaceScanId()) {
-            $dataArray['face_scan_id'] = $data->getFaceScanId();
+        if (array_key_exists('address', get_object_vars($data)) && null !== ($data->address ?? null)) {
+            $normalized = $this->normalizer->normalize($data->address, 'json', $context);
+            $dataArray['address'] = \is_iterable($normalized) ? new \Venne\OpenAPI\Runtime\JsonObject($normalized) : $normalized;
         }
-        if ($data->isInitialized('redirectUrls') && null !== $data->getRedirectUrls()) {
-            $dataArray['redirect_urls'] = $data->getRedirectUrls() === null ? null : new \Venne\OpenAPI\Runtime\JsonObject($this->normalizer->normalize($data->getRedirectUrls(), 'json', $context));
+        if (array_key_exists('faceScanId', get_object_vars($data)) && null !== ($data->faceScanId ?? null)) {
+            $dataArray['face_scan_id'] = $data->faceScanId;
         }
-        if ($data->isInitialized('teamName') && null !== $data->getTeamName()) {
-            $dataArray['team_name'] = $data->getTeamName();
+        if (array_key_exists('redirectUrls', get_object_vars($data)) && null !== ($data->redirectUrls ?? null)) {
+            $normalized_1 = $this->normalizer->normalize($data->redirectUrls, 'json', $context);
+            $dataArray['redirect_urls'] = \is_iterable($normalized_1) ? new \Venne\OpenAPI\Runtime\JsonObject($normalized_1) : $normalized_1;
         }
-        if ($data->isInitialized('logoId') && null !== $data->getLogoId()) {
-            $dataArray['logo_id'] = $data->getLogoId();
+        if (array_key_exists('teamName', get_object_vars($data)) && null !== ($data->teamName ?? null)) {
+            $dataArray['team_name'] = $data->teamName;
         }
-        if ($data->isInitialized('expiresAt') && null !== $data->getExpiresAt()) {
-            $dataArray['expires_at'] = $data->getExpiresAt();
+        if (array_key_exists('logoId', get_object_vars($data)) && null !== ($data->logoId ?? null)) {
+            $dataArray['logo_id'] = $data->logoId;
+        }
+        if (array_key_exists('expiresAt', get_object_vars($data)) && null !== ($data->expiresAt ?? null)) {
+            $dataArray['expires_at'] = $data->expiresAt;
         }
         return $dataArray;
     }

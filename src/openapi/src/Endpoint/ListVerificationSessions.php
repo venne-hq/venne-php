@@ -5,10 +5,10 @@ namespace Venne\OpenAPI\Endpoint;
 class ListVerificationSessions extends \Venne\OpenAPI\Runtime\Client\BaseEndpoint implements \Venne\OpenAPI\Runtime\Client\Endpoint
 {
     /**
+     * List verification sessions
+     *
      * Lists your verification sessions, newest first, leaving out erased ones.
-     *
      * Filters can be combined.
-     *
      * Returns a dictionary with a `data` property that contains up to `limit` verification sessions. To get the next page, send `next_cursor` as `cursor`. See [Pagination](/pagination).
      * @param array{
      *    "account_id"?: string, //Only return sessions for this account. The ID of the account, prefixed with `acc_`.
@@ -17,7 +17,7 @@ class ListVerificationSessions extends \Venne\OpenAPI\Runtime\Client\BaseEndpoin
      *    "status"?: string, //Only return sessions with this `status`.
      *    "created_at[gte]"?: string, //Only return sessions created at or after this time, in ISO 8601 with a time zone.
      *    "created_at[lt]"?: string, //Only return sessions created before this time, in ISO 8601 with a time zone.
-     *    "limit"?: float, //A limit on the number of sessions to return, between 1 and 100. Defaults to 10.
+     *    "limit"?: int|float, //A limit on the number of sessions to return, between 1 and 100. Defaults to 10.
      *    "cursor"?: string, //The `next_cursor` from the page before. Leave it out for the first page.
      * } $queryParameters
      */
@@ -34,7 +34,7 @@ class ListVerificationSessions extends \Venne\OpenAPI\Runtime\Client\BaseEndpoin
     {
         return '/verify/sessions';
     }
-    public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer, $streamFactory = null): array
+    public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer): array
     {
         return [[], null];
     }
@@ -54,7 +54,7 @@ class ListVerificationSessions extends \Venne\OpenAPI\Runtime\Client\BaseEndpoin
         $optionsResolver->addAllowedTypes('status', ['string']);
         $optionsResolver->addAllowedTypes('created_at[gte]', ['string']);
         $optionsResolver->addAllowedTypes('created_at[lt]', ['string']);
-        $optionsResolver->addAllowedTypes('limit', ['float']);
+        $optionsResolver->addAllowedTypes('limit', ['int', 'float']);
         $optionsResolver->addAllowedTypes('cursor', ['string']);
         return $optionsResolver;
     }
@@ -66,34 +66,44 @@ class ListVerificationSessions extends \Venne\OpenAPI\Runtime\Client\BaseEndpoin
      * @throws \Venne\OpenAPI\Exception\ListVerificationSessionsUnprocessableEntityException
      * @throws \Venne\OpenAPI\Exception\ListVerificationSessionsTooManyRequestsException
      * @throws \Venne\OpenAPI\Exception\ListVerificationSessionsServiceUnavailableException
+     * @throws \Venne\OpenAPI\Exception\BadResponseException
      *
-     * @return null|\Venne\OpenAPI\Model\ListSessionsResponse
+     * @return \Venne\OpenAPI\Model\ListSessionsResponse
      */
-    protected function transformResponseBody(\Psr\Http\Message\ResponseInterface $response, \Symfony\Component\Serializer\SerializerInterface $serializer, ?string $contentType = null)
+    protected function transformResponseBody(\Symfony\Contracts\HttpClient\ResponseInterface $response, \Symfony\Component\Serializer\SerializerInterface $serializer, ?string $contentType = null)
     {
         $status = $response->getStatusCode();
-        $body = (string) $response->getBody();
-        if (is_null($contentType) === false && (200 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
-            return $serializer->deserialize($body, 'Venne\OpenAPI\Model\ListSessionsResponse', 'json');
+        $body = $response->getContent(false);
+        if ($contentType !== null && (200 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
+            return $this->deserializeResponse($serializer, $body, 'Venne\OpenAPI\Model\ListSessionsResponse', 'json');
         }
-        if (is_null($contentType) === false && (401 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
-            throw new \Venne\OpenAPI\Exception\ListVerificationSessionsUnauthorizedException($serializer->deserialize($body, 'Venne\OpenAPI\Model\HttpErrorBody', 'json'), $response);
+        if ($contentType !== null && (401 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
+            throw new \Venne\OpenAPI\Exception\ListVerificationSessionsUnauthorizedException($this->deserializeResponse($serializer, $body, 'Venne\OpenAPI\Model\HttpErrorBody', 'json'), $response);
         }
-        if (is_null($contentType) === false && (403 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
-            throw new \Venne\OpenAPI\Exception\ListVerificationSessionsForbiddenException($serializer->deserialize($body, 'Venne\OpenAPI\Model\HttpErrorBody', 'json'), $response);
+        if ($contentType !== null && (403 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
+            throw new \Venne\OpenAPI\Exception\ListVerificationSessionsForbiddenException($this->deserializeResponse($serializer, $body, 'Venne\OpenAPI\Model\HttpErrorBody', 'json'), $response);
         }
-        if (is_null($contentType) === false && (422 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
-            throw new \Venne\OpenAPI\Exception\ListVerificationSessionsUnprocessableEntityException($serializer->deserialize($body, 'Venne\OpenAPI\Model\HttpErrorBody', 'json'), $response);
+        if ($contentType !== null && (422 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
+            throw new \Venne\OpenAPI\Exception\ListVerificationSessionsUnprocessableEntityException($this->deserializeResponse($serializer, $body, 'Venne\OpenAPI\Model\HttpErrorBody', 'json'), $response);
         }
-        if (is_null($contentType) === false && (429 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
-            throw new \Venne\OpenAPI\Exception\ListVerificationSessionsTooManyRequestsException($serializer->deserialize($body, 'Venne\OpenAPI\Model\HttpErrorBody', 'json'), $response);
+        if ($contentType !== null && (429 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
+            throw new \Venne\OpenAPI\Exception\ListVerificationSessionsTooManyRequestsException($this->deserializeResponse($serializer, $body, 'Venne\OpenAPI\Model\HttpErrorBody', 'json'), $response);
         }
-        if (is_null($contentType) === false && (503 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
-            throw new \Venne\OpenAPI\Exception\ListVerificationSessionsServiceUnavailableException($serializer->deserialize($body, 'Venne\OpenAPI\Model\HttpErrorBody', 'json'), $response);
+        if ($contentType !== null && (503 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
+            throw new \Venne\OpenAPI\Exception\ListVerificationSessionsServiceUnavailableException($this->deserializeResponse($serializer, $body, 'Venne\OpenAPI\Model\HttpErrorBody', 'json'), $response);
         }
+        throw new \Venne\OpenAPI\Exception\BadResponseException($status, $body, $response);
     }
     public function getAuthenticationScopes(): array
     {
-        return ['bearerAuth'];
+        return [['bearerAuth']];
+    }
+    public function getFetchMode(): string
+    {
+        return \Jane\Component\OpenApiRuntime\Client\FetchMode::Eager->value;
+    }
+    public function getTargetClass(): ?string
+    {
+        return \Venne\OpenAPI\Model\ListSessionsResponse::class;
     }
 }

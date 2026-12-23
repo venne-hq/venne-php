@@ -29,33 +29,42 @@ class EvisaWorkConditionsNormalizer implements DenormalizerInterface, Normalizer
     {
         $object = new \Venne\OpenAPI\Model\EvisaWorkConditions();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Venne\OpenAPI\Model\EvisaWorkConditions::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('max_weekly_hours', $data) && $data['max_weekly_hours'] !== null) {
-            $object->setMaxWeeklyHours($data['max_weekly_hours']);
+            $object->maxWeeklyHours = $data['max_weekly_hours'];
         }
-        elseif (\array_key_exists('max_weekly_hours', $data) && $data['max_weekly_hours'] === null) {
-            $object->setMaxWeeklyHours(null);
+        elseif (\array_key_exists('max_weekly_hours', $data)) {
+            $object->maxWeeklyHours = null;
         }
         if (\array_key_exists('no_self_employment', $data) && $data['no_self_employment'] !== null) {
-            $object->setNoSelfEmployment($data['no_self_employment']);
+            $object->noSelfEmployment = $data['no_self_employment'];
         }
-        elseif (\array_key_exists('no_self_employment', $data) && $data['no_self_employment'] === null) {
-            $object->setNoSelfEmployment(null);
+        elseif (\array_key_exists('no_self_employment', $data)) {
+            $object->noSelfEmployment = null;
         }
         return $object;
     }
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $dataArray['max_weekly_hours'] = $data->getMaxWeeklyHours();
-        $dataArray['no_self_employment'] = $data->getNoSelfEmployment();
+        if (!array_key_exists('maxWeeklyHours', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Venne\OpenAPI\Model\EvisaWorkConditions::class, 'maxWeeklyHours');
+        }
+        $dataArray['max_weekly_hours'] = $data->maxWeeklyHours;
+        if (!array_key_exists('noSelfEmployment', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Venne\OpenAPI\Model\EvisaWorkConditions::class, 'noSelfEmployment');
+        }
+        $dataArray['no_self_employment'] = $data->noSelfEmployment;
         return $dataArray;
     }
     public function getSupportedTypes(?string $format = null): array

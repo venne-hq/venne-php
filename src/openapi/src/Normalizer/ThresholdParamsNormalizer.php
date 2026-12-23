@@ -29,27 +29,30 @@ class ThresholdParamsNormalizer implements DenormalizerInterface, NormalizerInte
     {
         $object = new \Venne\OpenAPI\Model\ThresholdParams();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Venne\OpenAPI\Model\ThresholdParams::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('aml', $data) && \is_int($data['aml'])) {
             $data['aml'] = (float) $data['aml'];
         }
         if (\array_key_exists('aml', $data)) {
-            $object->setAml($data['aml']);
+            $object->aml = $data['aml'];
         }
         return $object;
     }
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if ($data->isInitialized('aml') && null !== $data->getAml()) {
-            $dataArray['aml'] = $data->getAml();
+        if (array_key_exists('aml', get_object_vars($data)) && null !== ($data->aml ?? null) && $data->aml !== 96.0) {
+            $dataArray['aml'] = $data->aml;
         }
         return $dataArray;
     }

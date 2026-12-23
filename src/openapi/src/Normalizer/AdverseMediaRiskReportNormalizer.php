@@ -29,12 +29,15 @@ class AdverseMediaRiskReportNormalizer implements DenormalizerInterface, Normali
     {
         $object = new \Venne\OpenAPI\Model\AdverseMediaRiskReport();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Venne\OpenAPI\Model\AdverseMediaRiskReport::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('state', $data)) {
@@ -44,30 +47,37 @@ class AdverseMediaRiskReportNormalizer implements DenormalizerInterface, Normali
             } elseif (is_string($data['state'])) {
                 $value = $data['state'];
             }
-            $object->setState($value);
+            $object->state = $value;
         }
         if (\array_key_exists('articles', $data)) {
             $values = [];
             foreach ($data['articles'] as $value_1) {
                 $values[] = $this->denormalizer->denormalize($value_1, \Venne\OpenAPI\Model\AdverseMediaRiskArticle::class, 'json', $context);
             }
-            $object->setArticles($values);
+            $object->articles = $values;
         }
         return $object;
     }
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        $value = $data->getState();
-        if (is_string($data->getState())) {
-            $value = $data->getState();
-        } elseif (is_string($data->getState())) {
-            $value = $data->getState();
+        $value = $data->state;
+        if (is_string($data->state)) {
+            $value = $data->state;
+        } elseif (is_string($data->state)) {
+            $value = $data->state;
         }
         $dataArray['state'] = $value;
-        $values = [];
-        foreach ($data->getArticles() as $value_1) {
-            $values[] = $value_1 === null ? null : new \Venne\OpenAPI\Runtime\JsonObject($this->normalizer->normalize($value_1, 'json', $context));
+        if (!array_key_exists('articles', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Venne\OpenAPI\Model\AdverseMediaRiskReport::class, 'articles');
+        }
+        $values = null;
+        if (null !== $data->articles) {
+            $values = [];
+            foreach ($data->articles as $value_1) {
+                $normalized = $value_1 === null ? null : $this->normalizer->normalize($value_1, 'json', $context);
+                $values[] = \is_iterable($normalized) ? new \Venne\OpenAPI\Runtime\JsonObject($normalized) : $normalized;
+            }
         }
         $dataArray['articles'] = $values;
         return $dataArray;

@@ -29,98 +29,104 @@ class CheckRiskRequestNormalizer implements DenormalizerInterface, NormalizerInt
     {
         $object = new \Venne\OpenAPI\Model\CheckRiskRequest();
         if (null === $data || false === \is_array($data)) {
-            return $object;
+            if (null === $data) {
+                return $object;
+            }
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \Venne\OpenAPI\Model\CheckRiskRequest::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
         }
-        if (isset($data['$ref']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
             return new Reference($data['$ref'], $context['document-origin']);
         }
-        if (isset($data['$recursiveRef'])) {
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
             return new Reference($data['$recursiveRef'], $context['document-origin']);
         }
         if (\array_key_exists('account_id', $data)) {
-            $object->setAccountId($data['account_id']);
+            $object->accountId = $data['account_id'];
         }
         if (\array_key_exists('reference_id', $data)) {
-            $object->setReferenceId($data['reference_id']);
+            $object->referenceId = $data['reference_id'];
         }
         if (\array_key_exists('first_name', $data)) {
-            $object->setFirstName($data['first_name']);
+            $object->firstName = $data['first_name'];
         }
         if (\array_key_exists('last_name', $data)) {
-            $object->setLastName($data['last_name']);
+            $object->lastName = $data['last_name'];
         }
         if (\array_key_exists('date_of_birth', $data)) {
-            $object->setDateOfBirth($data['date_of_birth']);
+            $object->dateOfBirth = $data['date_of_birth'];
         }
         if (\array_key_exists('email', $data)) {
-            $object->setEmail($data['email']);
+            $object->email = $data['email'];
         }
         if (\array_key_exists('phone', $data)) {
-            $object->setPhone($data['phone']);
+            $object->phone = $data['phone'];
         }
         if (\array_key_exists('address', $data)) {
-            $object->setAddress($this->denormalizer->denormalize($data['address'], \Venne\OpenAPI\Model\AddressParams::class, 'json', $context));
+            $object->address = $this->denormalizer->denormalize($data['address'], \Venne\OpenAPI\Model\AddressParams::class, 'json', $context);
         }
         if (\array_key_exists('face_scan_id', $data)) {
-            $object->setFaceScanId($data['face_scan_id']);
+            $object->faceScanId = $data['face_scan_id'];
         }
         if (\array_key_exists('monitoring', $data)) {
-            $object->setMonitoring($this->denormalizer->denormalize($data['monitoring'], \Venne\OpenAPI\Model\MonitoringParams::class, 'json', $context));
+            $object->monitoring = $this->denormalizer->denormalize($data['monitoring'], \Venne\OpenAPI\Model\MonitoringParams::class, 'json', $context);
         }
         if (\array_key_exists('enrichments', $data)) {
             $values = [];
             foreach ($data['enrichments'] as $value) {
                 $values[] = $value;
             }
-            $object->setEnrichments($values);
+            $object->enrichments = $values;
         }
         if (\array_key_exists('thresholds', $data)) {
-            $object->setThresholds($this->denormalizer->denormalize($data['thresholds'], \Venne\OpenAPI\Model\ThresholdParams::class, 'json', $context));
+            $object->thresholds = $this->denormalizer->denormalize($data['thresholds'], \Venne\OpenAPI\Model\ThresholdParams::class, 'json', $context);
         }
         return $object;
     }
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         $dataArray = [];
-        if ($data->isInitialized('accountId') && null !== $data->getAccountId()) {
-            $dataArray['account_id'] = $data->getAccountId();
+        if (array_key_exists('accountId', get_object_vars($data)) && null !== ($data->accountId ?? null)) {
+            $dataArray['account_id'] = $data->accountId;
         }
-        if ($data->isInitialized('referenceId') && null !== $data->getReferenceId()) {
-            $dataArray['reference_id'] = $data->getReferenceId();
+        if (array_key_exists('referenceId', get_object_vars($data)) && null !== ($data->referenceId ?? null)) {
+            $dataArray['reference_id'] = $data->referenceId;
         }
-        if ($data->isInitialized('firstName') && null !== $data->getFirstName()) {
-            $dataArray['first_name'] = $data->getFirstName();
+        if (array_key_exists('firstName', get_object_vars($data)) && null !== ($data->firstName ?? null)) {
+            $dataArray['first_name'] = $data->firstName;
         }
-        if ($data->isInitialized('lastName') && null !== $data->getLastName()) {
-            $dataArray['last_name'] = $data->getLastName();
+        if (array_key_exists('lastName', get_object_vars($data)) && null !== ($data->lastName ?? null)) {
+            $dataArray['last_name'] = $data->lastName;
         }
-        if ($data->isInitialized('dateOfBirth') && null !== $data->getDateOfBirth()) {
-            $dataArray['date_of_birth'] = $data->getDateOfBirth();
+        if (array_key_exists('dateOfBirth', get_object_vars($data)) && null !== ($data->dateOfBirth ?? null)) {
+            $dataArray['date_of_birth'] = $data->dateOfBirth;
         }
-        if ($data->isInitialized('email') && null !== $data->getEmail()) {
-            $dataArray['email'] = $data->getEmail();
+        if (array_key_exists('email', get_object_vars($data)) && null !== ($data->email ?? null)) {
+            $dataArray['email'] = $data->email;
         }
-        if ($data->isInitialized('phone') && null !== $data->getPhone()) {
-            $dataArray['phone'] = $data->getPhone();
+        if (array_key_exists('phone', get_object_vars($data)) && null !== ($data->phone ?? null)) {
+            $dataArray['phone'] = $data->phone;
         }
-        if ($data->isInitialized('address') && null !== $data->getAddress()) {
-            $dataArray['address'] = $data->getAddress() === null ? null : new \Venne\OpenAPI\Runtime\JsonObject($this->normalizer->normalize($data->getAddress(), 'json', $context));
+        if (array_key_exists('address', get_object_vars($data)) && null !== ($data->address ?? null)) {
+            $normalized = $this->normalizer->normalize($data->address, 'json', $context);
+            $dataArray['address'] = \is_iterable($normalized) ? new \Venne\OpenAPI\Runtime\JsonObject($normalized) : $normalized;
         }
-        if ($data->isInitialized('faceScanId') && null !== $data->getFaceScanId()) {
-            $dataArray['face_scan_id'] = $data->getFaceScanId();
+        if (array_key_exists('faceScanId', get_object_vars($data)) && null !== ($data->faceScanId ?? null)) {
+            $dataArray['face_scan_id'] = $data->faceScanId;
         }
-        if ($data->isInitialized('monitoring') && null !== $data->getMonitoring()) {
-            $dataArray['monitoring'] = $data->getMonitoring() === null ? null : new \Venne\OpenAPI\Runtime\JsonObject($this->normalizer->normalize($data->getMonitoring(), 'json', $context));
+        if (array_key_exists('monitoring', get_object_vars($data)) && null !== ($data->monitoring ?? null)) {
+            $normalized_1 = $this->normalizer->normalize($data->monitoring, 'json', $context);
+            $dataArray['monitoring'] = \is_iterable($normalized_1) ? new \Venne\OpenAPI\Runtime\JsonObject($normalized_1) : $normalized_1;
         }
-        if ($data->isInitialized('enrichments') && null !== $data->getEnrichments()) {
+        if (array_key_exists('enrichments', get_object_vars($data)) && null !== ($data->enrichments ?? null)) {
             $values = [];
-            foreach ($data->getEnrichments() as $value) {
+            foreach ($data->enrichments as $value) {
                 $values[] = $value;
             }
             $dataArray['enrichments'] = $values;
         }
-        if ($data->isInitialized('thresholds') && null !== $data->getThresholds()) {
-            $dataArray['thresholds'] = $data->getThresholds() === null ? null : new \Venne\OpenAPI\Runtime\JsonObject($this->normalizer->normalize($data->getThresholds(), 'json', $context));
+        if (array_key_exists('thresholds', get_object_vars($data)) && null !== ($data->thresholds ?? null)) {
+            $normalized_2 = $this->normalizer->normalize($data->thresholds, 'json', $context);
+            $dataArray['thresholds'] = \is_iterable($normalized_2) ? new \Venne\OpenAPI\Runtime\JsonObject($normalized_2) : $normalized_2;
         }
         return $dataArray;
     }

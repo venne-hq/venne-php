@@ -11,27 +11,25 @@ final class Postcodes
     }
 
     /**
+     * Retrieve a postcode
+     *
      * Retrieves a UK postcode and every address at it.
-     *
      * Send any of them straight to `address` in [Create an account](/api/v2/create-account) or [Create a risk check](/api/v2/create-risk-check).
-     *
      * Returns the postcode.
-     *
      * ### Sandbox
-     *
      * Only `SW1A 2AA`, `NW1 6XE` and `AB11 6BH` have addresses. No other postcode is found.
      * @param string $postcode The UK postcode. Spaces and letter case don't matter.
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
      * @throws \Venne\OpenAPI\Exception\GetPostcodeUnauthorizedException
      * @throws \Venne\OpenAPI\Exception\GetPostcodeForbiddenException
      * @throws \Venne\OpenAPI\Exception\GetPostcodeNotFoundException
      * @throws \Venne\OpenAPI\Exception\GetPostcodeTooManyRequestsException
      * @throws \Venne\OpenAPI\Exception\GetPostcodeServiceUnavailableException
+     * @throws \Venne\OpenAPI\Exception\BadResponseException
      *
-     * @return ($fetch is 'object' ? null|\Venne\OpenAPI\Model\PostcodeResponse : \Psr\Http\Message\ResponseInterface)
+     * @return \Venne\OpenAPI\Model\PostcodeResponse
      */
-    public function get(string $postcode, string $fetch = \Venne\OpenAPI\Client::FETCH_OBJECT)
+    public function get(string $postcode)
     {
-        return ($this->client)()->getPostcode($postcode, $fetch);
+        return ($this->client)()->getPostcode($postcode);
     }
 }

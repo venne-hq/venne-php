@@ -11,19 +11,15 @@ final class Accounts
     }
 
     /**
+     * Create an account
+     *
      * Creates an account for a person you check.
-     *
      * An account needs an email, or a first name, last name and date of birth.
-     *
      * A risk check sent with its `id` as `account_id` uses the account's details. See [Create a risk check](/api/v2/create-risk-check).
-     *
      * Returns the account.
-     *
      * ### Monitoring
-     *
      * A new account is monitored unless you send `monitoring: { enabled: false }`. Monitoring needs a name and date of birth. Until the account has both, `monitoring.pending_details` lists what's missing, and monitoring starts once you add them with [Update an account](/api/v2/update-account).
      * @param \Venne\OpenAPI\Model\CreateAccountRequest $requestBody
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
      * @throws \Venne\OpenAPI\Exception\CreateAccountUnauthorizedException
      * @throws \Venne\OpenAPI\Exception\CreateAccountForbiddenException
      * @throws \Venne\OpenAPI\Exception\CreateAccountMethodNotAllowedException
@@ -31,47 +27,48 @@ final class Accounts
      * @throws \Venne\OpenAPI\Exception\CreateAccountUnprocessableEntityException
      * @throws \Venne\OpenAPI\Exception\CreateAccountTooManyRequestsException
      * @throws \Venne\OpenAPI\Exception\CreateAccountServiceUnavailableException
+     * @throws \Venne\OpenAPI\Exception\BadResponseException
      *
-     * @return ($fetch is 'object' ? null|\Venne\OpenAPI\Model\AccountResponse : \Psr\Http\Message\ResponseInterface)
+     * @return \Venne\OpenAPI\Model\AccountResponse
      */
-    public function create(\Venne\OpenAPI\Model\CreateAccountRequest $requestBody, string $fetch = \Venne\OpenAPI\Client::FETCH_OBJECT)
+    public function create(\Venne\OpenAPI\Model\CreateAccountRequest $requestBody)
     {
-        return ($this->client)()->createAccount($requestBody, $fetch);
+        return ($this->client)()->createAccount($requestBody);
     }
 
     /**
-     * Lists your accounts, newest first. Leaves out closed accounts unless you set `status`. Erased accounts are never listed.
+     * List accounts
      *
+     * Lists your accounts, newest first. Leaves out closed accounts unless you set `status`. Erased accounts are never listed.
      * Returns a dictionary with a `data` property that contains up to `limit` accounts. To get the next page, send `next_cursor` as `cursor`. See [Pagination](/pagination).
      * @param array{
      *    "status"?: string, //Which accounts to return. Defaults to `OPEN`.
      *    "reference_id"?: string, //Only return accounts with this `reference_id`.
-     *    "limit"?: float, //A limit on the number of accounts to return, between 1 and 100. Defaults to 10.
+     *    "limit"?: int|float, //A limit on the number of accounts to return, between 1 and 100. Defaults to 10.
      *    "cursor"?: string, //The `next_cursor` from the page before. Leave it out for the first page.
      * } $queryParameters
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
      * @throws \Venne\OpenAPI\Exception\ListAccountsUnauthorizedException
      * @throws \Venne\OpenAPI\Exception\ListAccountsForbiddenException
      * @throws \Venne\OpenAPI\Exception\ListAccountsUnprocessableEntityException
      * @throws \Venne\OpenAPI\Exception\ListAccountsTooManyRequestsException
      * @throws \Venne\OpenAPI\Exception\ListAccountsServiceUnavailableException
+     * @throws \Venne\OpenAPI\Exception\BadResponseException
      *
-     * @return ($fetch is 'object' ? null|\Venne\OpenAPI\Model\ListAccountsResponse : \Psr\Http\Message\ResponseInterface)
+     * @return \Venne\OpenAPI\Model\ListAccountsResponse
      */
-    public function list(array $queryParameters = [], string $fetch = \Venne\OpenAPI\Client::FETCH_OBJECT)
+    public function list(array $queryParameters = [])
     {
-        return ($this->client)()->listAccounts($queryParameters, $fetch);
+        return ($this->client)()->listAccounts($queryParameters);
     }
 
     /**
+     * Update an account
+     *
      * Updates an account with the fields you send, leaving the rest unchanged.
-     *
      * Setting `email`, `phone`, `address` or `face_scan_id` to `null` removes it. If the account is blocked, a new email address or face is blocked too. Erasing the account deletes them.
-     *
      * Returns the updated account. A closed account can't be updated. [Reopen it](/api/v2/reopen-account) first.
      * @param string $id The ID of the account, prefixed with `acc_`.
      * @param \Venne\OpenAPI\Model\UpdateAccountRequest $requestBody
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
      * @throws \Venne\OpenAPI\Exception\UpdateAccountUnauthorizedException
      * @throws \Venne\OpenAPI\Exception\UpdateAccountForbiddenException
      * @throws \Venne\OpenAPI\Exception\UpdateAccountNotFoundException
@@ -81,65 +78,65 @@ final class Accounts
      * @throws \Venne\OpenAPI\Exception\UpdateAccountUnprocessableEntityException
      * @throws \Venne\OpenAPI\Exception\UpdateAccountTooManyRequestsException
      * @throws \Venne\OpenAPI\Exception\UpdateAccountServiceUnavailableException
+     * @throws \Venne\OpenAPI\Exception\BadResponseException
      *
-     * @return ($fetch is 'object' ? null|\Venne\OpenAPI\Model\AccountResponse : \Psr\Http\Message\ResponseInterface)
+     * @return \Venne\OpenAPI\Model\AccountResponse
      */
-    public function update(string $id, \Venne\OpenAPI\Model\UpdateAccountRequest $requestBody, string $fetch = \Venne\OpenAPI\Client::FETCH_OBJECT)
+    public function update(string $id, \Venne\OpenAPI\Model\UpdateAccountRequest $requestBody)
     {
-        return ($this->client)()->updateAccount($id, $requestBody, $fetch);
+        return ($this->client)()->updateAccount($id, $requestBody);
     }
 
     /**
-     * Retrieves an account.
+     * Retrieve an account
      *
+     * Retrieves an account.
      * Returns the account. An erased account returns its `id` with `deleted` set to `true`.
      * @param string $id The ID of the account, prefixed with `acc_`.
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
      * @throws \Venne\OpenAPI\Exception\GetAccountUnauthorizedException
      * @throws \Venne\OpenAPI\Exception\GetAccountForbiddenException
      * @throws \Venne\OpenAPI\Exception\GetAccountNotFoundException
      * @throws \Venne\OpenAPI\Exception\GetAccountTooManyRequestsException
      * @throws \Venne\OpenAPI\Exception\GetAccountServiceUnavailableException
+     * @throws \Venne\OpenAPI\Exception\BadResponseException
      *
-     * @return ($fetch is 'object' ? null|\Venne\OpenAPI\Model\AccountResponse : \Psr\Http\Message\ResponseInterface)
+     * @return \Venne\OpenAPI\Model\AccountResponse
      */
-    public function get(string $id, string $fetch = \Venne\OpenAPI\Client::FETCH_OBJECT)
+    public function get(string $id)
     {
-        return ($this->client)()->getAccount($id, $fetch);
+        return ($this->client)()->getAccount($id);
     }
 
     /**
-     * Erases an account's personal data, and its verification sessions, risk checks and alerts. It can't be undone.
+     * Erase an account
      *
+     * Erases an account's personal data, and its verification sessions, risk checks and alerts. It can't be undone.
      * Returns the account's `id` with `deleted` set to `true`, even if it was already erased.
      * @param string $id The ID of the account, prefixed with `acc_`.
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
      * @throws \Venne\OpenAPI\Exception\EraseAccountUnauthorizedException
      * @throws \Venne\OpenAPI\Exception\EraseAccountForbiddenException
      * @throws \Venne\OpenAPI\Exception\EraseAccountNotFoundException
      * @throws \Venne\OpenAPI\Exception\EraseAccountUnprocessableEntityException
      * @throws \Venne\OpenAPI\Exception\EraseAccountTooManyRequestsException
      * @throws \Venne\OpenAPI\Exception\EraseAccountServiceUnavailableException
+     * @throws \Venne\OpenAPI\Exception\BadResponseException
      *
-     * @return ($fetch is 'object' ? null|\Venne\OpenAPI\Model\DeletedResponse : \Psr\Http\Message\ResponseInterface)
+     * @return \Venne\OpenAPI\Model\DeletedResponse
      */
-    public function erase(string $id, string $fetch = \Venne\OpenAPI\Client::FETCH_OBJECT)
+    public function erase(string $id)
     {
-        return ($this->client)()->eraseAccount($id, $fetch);
+        return ($this->client)()->eraseAccount($id);
     }
 
     /**
+     * Close an account
+     *
      * Closes an account, so it's left out of [List accounts](/api/v2/list-accounts).
-     *
      * You can still retrieve a closed account and its risk checks. It can't be updated or used in a risk check until you [reopen it](/api/v2/reopen-account). Closing it again returns it unchanged.
-     *
      * Returns the closed account.
-     *
      * ### Monitoring
-     *
      * A closed account isn't monitored, so its `monitoring.enabled` is `false`. Its alerts are kept.
      * @param string $id The ID of the account, prefixed with `acc_`.
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
      * @throws \Venne\OpenAPI\Exception\CloseAccountUnauthorizedException
      * @throws \Venne\OpenAPI\Exception\CloseAccountForbiddenException
      * @throws \Venne\OpenAPI\Exception\CloseAccountNotFoundException
@@ -147,26 +144,24 @@ final class Accounts
      * @throws \Venne\OpenAPI\Exception\CloseAccountUnprocessableEntityException
      * @throws \Venne\OpenAPI\Exception\CloseAccountTooManyRequestsException
      * @throws \Venne\OpenAPI\Exception\CloseAccountServiceUnavailableException
+     * @throws \Venne\OpenAPI\Exception\BadResponseException
      *
-     * @return ($fetch is 'object' ? null|\Venne\OpenAPI\Model\AccountResponse : \Psr\Http\Message\ResponseInterface)
+     * @return \Venne\OpenAPI\Model\AccountResponse
      */
-    public function close(string $id, string $fetch = \Venne\OpenAPI\Client::FETCH_OBJECT)
+    public function close(string $id)
     {
-        return ($this->client)()->closeAccount($id, $fetch);
+        return ($this->client)()->closeAccount($id);
     }
 
     /**
+     * Reopen an account
+     *
      * Reopens a closed account, so it's listed again and can be updated and used in risk checks.
-     *
      * Reopening an account that isn't closed returns it unchanged.
-     *
      * Returns the reopened account.
-     *
      * ### Monitoring
-     *
      * Monitoring resumes, with its original `monitoring.enabled_at`, if the account was monitored before it was closed and your plan includes Alerts.
      * @param string $id The ID of the account, prefixed with `acc_`.
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
      * @throws \Venne\OpenAPI\Exception\ReopenAccountUnauthorizedException
      * @throws \Venne\OpenAPI\Exception\ReopenAccountForbiddenException
      * @throws \Venne\OpenAPI\Exception\ReopenAccountNotFoundException
@@ -174,31 +169,27 @@ final class Accounts
      * @throws \Venne\OpenAPI\Exception\ReopenAccountUnprocessableEntityException
      * @throws \Venne\OpenAPI\Exception\ReopenAccountTooManyRequestsException
      * @throws \Venne\OpenAPI\Exception\ReopenAccountServiceUnavailableException
+     * @throws \Venne\OpenAPI\Exception\BadResponseException
      *
-     * @return ($fetch is 'object' ? null|\Venne\OpenAPI\Model\AccountResponse : \Psr\Http\Message\ResponseInterface)
+     * @return \Venne\OpenAPI\Model\AccountResponse
      */
-    public function reopen(string $id, string $fetch = \Venne\OpenAPI\Client::FETCH_OBJECT)
+    public function reopen(string $id)
     {
-        return ($this->client)()->reopenAccount($id, $fetch);
+        return ($this->client)()->reopenAccount($id);
     }
 
     /**
+     * Block an account
+     *
      * Blocks the account for your team. Venne reviews every block.
-     *
      * While it's blocked, the account's open verification sessions become `BLOCKED`, and new ones can't be created. Risk checks that use any of its email addresses or faces are flagged, including ones it gets later. Sessions and checks that already have a result don't change. See [Blocked sessions](/verification-sessions#blocked-sessions).
-     *
      * Returns the account, with `blocked_at` and `block_details` set. Blocking an account that's already blocked returns it unchanged.
-     *
      * ### Lifting a block
-     *
      * Only Venne can lift a block. To ask, [contact us](mailto:hello@venne.tech). Closing or erasing the account doesn't lift it.
-     *
      * ### Sandbox
-     *
      * In sandbox, a block applies to your sandbox only, and Venne doesn't review it. To clear sandbox blocks, reset your sandbox from the dashboard.
      * @param string $id The ID of the account, prefixed with `acc_`.
      * @param \Venne\OpenAPI\Model\BlockAccountRequest $requestBody
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
      * @throws \Venne\OpenAPI\Exception\BlockAccountUnauthorizedException
      * @throws \Venne\OpenAPI\Exception\BlockAccountForbiddenException
      * @throws \Venne\OpenAPI\Exception\BlockAccountNotFoundException
@@ -207,29 +198,26 @@ final class Accounts
      * @throws \Venne\OpenAPI\Exception\BlockAccountUnprocessableEntityException
      * @throws \Venne\OpenAPI\Exception\BlockAccountTooManyRequestsException
      * @throws \Venne\OpenAPI\Exception\BlockAccountServiceUnavailableException
+     * @throws \Venne\OpenAPI\Exception\BadResponseException
      *
-     * @return ($fetch is 'object' ? null|\Venne\OpenAPI\Model\AccountResponse : \Psr\Http\Message\ResponseInterface)
+     * @return \Venne\OpenAPI\Model\AccountResponse
      */
-    public function block(string $id, \Venne\OpenAPI\Model\BlockAccountRequest $requestBody, string $fetch = \Venne\OpenAPI\Client::FETCH_OBJECT)
+    public function block(string $id, \Venne\OpenAPI\Model\BlockAccountRequest $requestBody)
     {
-        return ($this->client)()->blockAccount($id, $requestBody, $fetch);
+        return ($this->client)()->blockAccount($id, $requestBody);
     }
 
     /**
+     * Monitor an account
+     *
      * Turns monitoring on or off for an account.
-     *
      * Returns the updated account. Sending the same value again returns it unchanged. Monitoring can't be changed on a closed account. [Reopen it](/api/v2/reopen-account) first. Turning it on needs the account's name and date of birth. To add them, use [Update an account](/api/v2/update-account).
-     *
      * ### Monitoring
-     *
      * While an account is monitored, Venne screens the person regularly and raises an alert for each new match. See [List alerts](/api/v2/list-alerts). Turning it off keeps the alerts already raised.
-     *
      * ### Sandbox
-     *
      * Alerts aren't raised on their own in sandbox. [Trigger one from the dashboard](/sandbox#alerts).
      * @param string $id The ID of the account, prefixed with `acc_`.
      * @param \Venne\OpenAPI\Model\MonitorAccountRequest $requestBody
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
      * @throws \Venne\OpenAPI\Exception\MonitorAccountUnauthorizedException
      * @throws \Venne\OpenAPI\Exception\MonitorAccountForbiddenException
      * @throws \Venne\OpenAPI\Exception\MonitorAccountNotFoundException
@@ -239,11 +227,12 @@ final class Accounts
      * @throws \Venne\OpenAPI\Exception\MonitorAccountUnprocessableEntityException
      * @throws \Venne\OpenAPI\Exception\MonitorAccountTooManyRequestsException
      * @throws \Venne\OpenAPI\Exception\MonitorAccountServiceUnavailableException
+     * @throws \Venne\OpenAPI\Exception\BadResponseException
      *
-     * @return ($fetch is 'object' ? null|\Venne\OpenAPI\Model\AccountResponse : \Psr\Http\Message\ResponseInterface)
+     * @return \Venne\OpenAPI\Model\AccountResponse
      */
-    public function monitor(string $id, \Venne\OpenAPI\Model\MonitorAccountRequest $requestBody, string $fetch = \Venne\OpenAPI\Client::FETCH_OBJECT)
+    public function monitor(string $id, \Venne\OpenAPI\Model\MonitorAccountRequest $requestBody)
     {
-        return ($this->client)()->monitorAccount($id, $requestBody, $fetch);
+        return ($this->client)()->monitorAccount($id, $requestBody);
     }
 }

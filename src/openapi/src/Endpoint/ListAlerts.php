@@ -5,24 +5,20 @@ namespace Venne\OpenAPI\Endpoint;
 class ListAlerts extends \Venne\OpenAPI\Runtime\Client\BaseEndpoint implements \Venne\OpenAPI\Runtime\Client\Endpoint
 {
     /**
+     * List alerts
+     *
      * Lists your alerts, newest first.
-     *
      * Only monitored accounts get `AML` alerts. Every account can get `FRAUD` alerts.
-     *
      * Each alert keeps the match as it was when the alert was raised. Only `status` and `reviewed_at` change, when you review it.
-     *
      * Leaves out reviewed alerts unless you set `status`. To check whether an account has an alert to review, send `account_id` and `limit=1`.
-     *
      * Returns a dictionary with a `data` property that contains up to `limit` alerts. To get the next page, send `next_cursor` as `cursor`. See [Pagination](/pagination).
-     *
      * ### Sandbox
-     *
      * Alerts aren't raised on their own in sandbox. [Trigger one from the dashboard](/sandbox#alerts).
      * @param array{
      *    "account_id"?: string, //The ID of an account, prefixed with `acc_`. Only its alerts are returned.
      *    "source"?: string, //Only return alerts from this `source`.
      *    "status"?: string, //Which alerts to return. Defaults to `NEW`.
-     *    "limit"?: float, //A limit on the number of alerts to return, between 1 and 100. Defaults to 10.
+     *    "limit"?: int|float, //A limit on the number of alerts to return, between 1 and 100. Defaults to 10.
      *    "cursor"?: string, //The `next_cursor` from the page before. Leave it out for the first page.
      * } $queryParameters
      */
@@ -39,7 +35,7 @@ class ListAlerts extends \Venne\OpenAPI\Runtime\Client\BaseEndpoint implements \
     {
         return '/alerts';
     }
-    public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer, $streamFactory = null): array
+    public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer): array
     {
         return [[], null];
     }
@@ -56,7 +52,7 @@ class ListAlerts extends \Venne\OpenAPI\Runtime\Client\BaseEndpoint implements \
         $optionsResolver->addAllowedTypes('account_id', ['string']);
         $optionsResolver->addAllowedTypes('source', ['string']);
         $optionsResolver->addAllowedTypes('status', ['string']);
-        $optionsResolver->addAllowedTypes('limit', ['float']);
+        $optionsResolver->addAllowedTypes('limit', ['int', 'float']);
         $optionsResolver->addAllowedTypes('cursor', ['string']);
         return $optionsResolver;
     }
@@ -68,34 +64,44 @@ class ListAlerts extends \Venne\OpenAPI\Runtime\Client\BaseEndpoint implements \
      * @throws \Venne\OpenAPI\Exception\ListAlertsUnprocessableEntityException
      * @throws \Venne\OpenAPI\Exception\ListAlertsTooManyRequestsException
      * @throws \Venne\OpenAPI\Exception\ListAlertsServiceUnavailableException
+     * @throws \Venne\OpenAPI\Exception\BadResponseException
      *
-     * @return null|\Venne\OpenAPI\Model\ListAlertsResponse
+     * @return \Venne\OpenAPI\Model\ListAlertsResponse
      */
-    protected function transformResponseBody(\Psr\Http\Message\ResponseInterface $response, \Symfony\Component\Serializer\SerializerInterface $serializer, ?string $contentType = null)
+    protected function transformResponseBody(\Symfony\Contracts\HttpClient\ResponseInterface $response, \Symfony\Component\Serializer\SerializerInterface $serializer, ?string $contentType = null)
     {
         $status = $response->getStatusCode();
-        $body = (string) $response->getBody();
-        if (is_null($contentType) === false && (200 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
-            return $serializer->deserialize($body, 'Venne\OpenAPI\Model\ListAlertsResponse', 'json');
+        $body = $response->getContent(false);
+        if ($contentType !== null && (200 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
+            return $this->deserializeResponse($serializer, $body, 'Venne\OpenAPI\Model\ListAlertsResponse', 'json');
         }
-        if (is_null($contentType) === false && (401 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
-            throw new \Venne\OpenAPI\Exception\ListAlertsUnauthorizedException($serializer->deserialize($body, 'Venne\OpenAPI\Model\HttpErrorBody', 'json'), $response);
+        if ($contentType !== null && (401 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
+            throw new \Venne\OpenAPI\Exception\ListAlertsUnauthorizedException($this->deserializeResponse($serializer, $body, 'Venne\OpenAPI\Model\HttpErrorBody', 'json'), $response);
         }
-        if (is_null($contentType) === false && (403 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
-            throw new \Venne\OpenAPI\Exception\ListAlertsForbiddenException($serializer->deserialize($body, 'Venne\OpenAPI\Model\HttpErrorBody', 'json'), $response);
+        if ($contentType !== null && (403 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
+            throw new \Venne\OpenAPI\Exception\ListAlertsForbiddenException($this->deserializeResponse($serializer, $body, 'Venne\OpenAPI\Model\HttpErrorBody', 'json'), $response);
         }
-        if (is_null($contentType) === false && (422 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
-            throw new \Venne\OpenAPI\Exception\ListAlertsUnprocessableEntityException($serializer->deserialize($body, 'Venne\OpenAPI\Model\HttpErrorBody', 'json'), $response);
+        if ($contentType !== null && (422 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
+            throw new \Venne\OpenAPI\Exception\ListAlertsUnprocessableEntityException($this->deserializeResponse($serializer, $body, 'Venne\OpenAPI\Model\HttpErrorBody', 'json'), $response);
         }
-        if (is_null($contentType) === false && (429 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
-            throw new \Venne\OpenAPI\Exception\ListAlertsTooManyRequestsException($serializer->deserialize($body, 'Venne\OpenAPI\Model\HttpErrorBody', 'json'), $response);
+        if ($contentType !== null && (429 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
+            throw new \Venne\OpenAPI\Exception\ListAlertsTooManyRequestsException($this->deserializeResponse($serializer, $body, 'Venne\OpenAPI\Model\HttpErrorBody', 'json'), $response);
         }
-        if (is_null($contentType) === false && (503 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
-            throw new \Venne\OpenAPI\Exception\ListAlertsServiceUnavailableException($serializer->deserialize($body, 'Venne\OpenAPI\Model\HttpErrorBody', 'json'), $response);
+        if ($contentType !== null && (503 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
+            throw new \Venne\OpenAPI\Exception\ListAlertsServiceUnavailableException($this->deserializeResponse($serializer, $body, 'Venne\OpenAPI\Model\HttpErrorBody', 'json'), $response);
         }
+        throw new \Venne\OpenAPI\Exception\BadResponseException($status, $body, $response);
     }
     public function getAuthenticationScopes(): array
     {
-        return ['bearerAuth'];
+        return [['bearerAuth']];
+    }
+    public function getFetchMode(): string
+    {
+        return \Jane\Component\OpenApiRuntime\Client\FetchMode::Eager->value;
+    }
+    public function getTargetClass(): ?string
+    {
+        return \Venne\OpenAPI\Model\ListAlertsResponse::class;
     }
 }
