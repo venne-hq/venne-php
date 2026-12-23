@@ -64,6 +64,7 @@ final class VerifySessions
      * } $queryParameters
      * @throws \Venne\OpenAPI\Exception\ListVerificationSessionsUnauthorizedException
      * @throws \Venne\OpenAPI\Exception\ListVerificationSessionsForbiddenException
+     * @throws \Venne\OpenAPI\Exception\ListVerificationSessionsConflictException
      * @throws \Venne\OpenAPI\Exception\ListVerificationSessionsUnprocessableEntityException
      * @throws \Venne\OpenAPI\Exception\ListVerificationSessionsTooManyRequestsException
      * @throws \Venne\OpenAPI\Exception\ListVerificationSessionsServiceUnavailableException

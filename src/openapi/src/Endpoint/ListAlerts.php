@@ -61,6 +61,7 @@ class ListAlerts extends \Venne\OpenAPI\Runtime\Client\BaseEndpoint implements \
      *
      * @throws \Venne\OpenAPI\Exception\ListAlertsUnauthorizedException
      * @throws \Venne\OpenAPI\Exception\ListAlertsForbiddenException
+     * @throws \Venne\OpenAPI\Exception\ListAlertsConflictException
      * @throws \Venne\OpenAPI\Exception\ListAlertsUnprocessableEntityException
      * @throws \Venne\OpenAPI\Exception\ListAlertsTooManyRequestsException
      * @throws \Venne\OpenAPI\Exception\ListAlertsServiceUnavailableException
@@ -80,6 +81,9 @@ class ListAlerts extends \Venne\OpenAPI\Runtime\Client\BaseEndpoint implements \
         }
         if ($contentType !== null && (403 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
             throw new \Venne\OpenAPI\Exception\ListAlertsForbiddenException($this->deserializeResponse($serializer, $body, 'Venne\OpenAPI\Model\HttpErrorBody', 'json'), $response);
+        }
+        if ($contentType !== null && (409 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
+            throw new \Venne\OpenAPI\Exception\ListAlertsConflictException($this->deserializeResponse($serializer, $body, 'Venne\OpenAPI\Model\HttpErrorBody', 'json'), $response);
         }
         if ($contentType !== null && (422 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
             throw new \Venne\OpenAPI\Exception\ListAlertsUnprocessableEntityException($this->deserializeResponse($serializer, $body, 'Venne\OpenAPI\Model\HttpErrorBody', 'json'), $response);

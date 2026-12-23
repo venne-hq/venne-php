@@ -29,6 +29,7 @@ final class Alerts
      * } $queryParameters
      * @throws \Venne\OpenAPI\Exception\ListAlertsUnauthorizedException
      * @throws \Venne\OpenAPI\Exception\ListAlertsForbiddenException
+     * @throws \Venne\OpenAPI\Exception\ListAlertsConflictException
      * @throws \Venne\OpenAPI\Exception\ListAlertsUnprocessableEntityException
      * @throws \Venne\OpenAPI\Exception\ListAlertsTooManyRequestsException
      * @throws \Venne\OpenAPI\Exception\ListAlertsServiceUnavailableException

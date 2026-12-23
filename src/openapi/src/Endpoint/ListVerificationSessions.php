@@ -63,6 +63,7 @@ class ListVerificationSessions extends \Venne\OpenAPI\Runtime\Client\BaseEndpoin
      *
      * @throws \Venne\OpenAPI\Exception\ListVerificationSessionsUnauthorizedException
      * @throws \Venne\OpenAPI\Exception\ListVerificationSessionsForbiddenException
+     * @throws \Venne\OpenAPI\Exception\ListVerificationSessionsConflictException
      * @throws \Venne\OpenAPI\Exception\ListVerificationSessionsUnprocessableEntityException
      * @throws \Venne\OpenAPI\Exception\ListVerificationSessionsTooManyRequestsException
      * @throws \Venne\OpenAPI\Exception\ListVerificationSessionsServiceUnavailableException
@@ -82,6 +83,9 @@ class ListVerificationSessions extends \Venne\OpenAPI\Runtime\Client\BaseEndpoin
         }
         if ($contentType !== null && (403 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
             throw new \Venne\OpenAPI\Exception\ListVerificationSessionsForbiddenException($this->deserializeResponse($serializer, $body, 'Venne\OpenAPI\Model\HttpErrorBody', 'json'), $response);
+        }
+        if ($contentType !== null && (409 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
+            throw new \Venne\OpenAPI\Exception\ListVerificationSessionsConflictException($this->deserializeResponse($serializer, $body, 'Venne\OpenAPI\Model\HttpErrorBody', 'json'), $response);
         }
         if ($contentType !== null && (422 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
             throw new \Venne\OpenAPI\Exception\ListVerificationSessionsUnprocessableEntityException($this->deserializeResponse($serializer, $body, 'Venne\OpenAPI\Model\HttpErrorBody', 'json'), $response);

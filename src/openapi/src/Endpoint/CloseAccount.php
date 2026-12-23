@@ -43,6 +43,7 @@ class CloseAccount extends \Venne\OpenAPI\Runtime\Client\BaseEndpoint implements
      * @throws \Venne\OpenAPI\Exception\CloseAccountForbiddenException
      * @throws \Venne\OpenAPI\Exception\CloseAccountNotFoundException
      * @throws \Venne\OpenAPI\Exception\CloseAccountMethodNotAllowedException
+     * @throws \Venne\OpenAPI\Exception\CloseAccountConflictException
      * @throws \Venne\OpenAPI\Exception\CloseAccountUnprocessableEntityException
      * @throws \Venne\OpenAPI\Exception\CloseAccountTooManyRequestsException
      * @throws \Venne\OpenAPI\Exception\CloseAccountServiceUnavailableException
@@ -68,6 +69,9 @@ class CloseAccount extends \Venne\OpenAPI\Runtime\Client\BaseEndpoint implements
         }
         if ($contentType !== null && (405 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
             throw new \Venne\OpenAPI\Exception\CloseAccountMethodNotAllowedException($this->deserializeResponse($serializer, $body, 'Venne\OpenAPI\Model\HttpErrorBody', 'json'), $response);
+        }
+        if ($contentType !== null && (409 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
+            throw new \Venne\OpenAPI\Exception\CloseAccountConflictException($this->deserializeResponse($serializer, $body, 'Venne\OpenAPI\Model\HttpErrorBody', 'json'), $response);
         }
         if ($contentType !== null && (422 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
             throw new \Venne\OpenAPI\Exception\CloseAccountUnprocessableEntityException($this->deserializeResponse($serializer, $body, 'Venne\OpenAPI\Model\HttpErrorBody', 'json'), $response);

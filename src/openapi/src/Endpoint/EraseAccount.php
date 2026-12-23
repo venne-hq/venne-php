@@ -39,6 +39,7 @@ class EraseAccount extends \Venne\OpenAPI\Runtime\Client\BaseEndpoint implements
      * @throws \Venne\OpenAPI\Exception\EraseAccountUnauthorizedException
      * @throws \Venne\OpenAPI\Exception\EraseAccountForbiddenException
      * @throws \Venne\OpenAPI\Exception\EraseAccountNotFoundException
+     * @throws \Venne\OpenAPI\Exception\EraseAccountConflictException
      * @throws \Venne\OpenAPI\Exception\EraseAccountUnprocessableEntityException
      * @throws \Venne\OpenAPI\Exception\EraseAccountTooManyRequestsException
      * @throws \Venne\OpenAPI\Exception\EraseAccountServiceUnavailableException
@@ -61,6 +62,9 @@ class EraseAccount extends \Venne\OpenAPI\Runtime\Client\BaseEndpoint implements
         }
         if ($contentType !== null && (404 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
             throw new \Venne\OpenAPI\Exception\EraseAccountNotFoundException($this->deserializeResponse($serializer, $body, 'Venne\OpenAPI\Model\HttpErrorBody', 'json'), $response);
+        }
+        if ($contentType !== null && (409 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
+            throw new \Venne\OpenAPI\Exception\EraseAccountConflictException($this->deserializeResponse($serializer, $body, 'Venne\OpenAPI\Model\HttpErrorBody', 'json'), $response);
         }
         if ($contentType !== null && (422 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
             throw new \Venne\OpenAPI\Exception\EraseAccountUnprocessableEntityException($this->deserializeResponse($serializer, $body, 'Venne\OpenAPI\Model\HttpErrorBody', 'json'), $response);

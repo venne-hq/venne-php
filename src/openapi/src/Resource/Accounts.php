@@ -91,7 +91,7 @@ final class Accounts
      * Retrieve an account
      *
      * Retrieves an account.
-     * Returns the account. An erased account returns its `id` with `deleted` set to `true`.
+     * Returns the account. An erased account returns its `id` with `deleted` set to `true`. An account merged into another also returns `merged_into`. Use that ID from then on.
      * @param string $id The ID of the account, prefixed with `acc_`.
      * @throws \Venne\OpenAPI\Exception\GetAccountUnauthorizedException
      * @throws \Venne\OpenAPI\Exception\GetAccountForbiddenException
@@ -116,6 +116,7 @@ final class Accounts
      * @throws \Venne\OpenAPI\Exception\EraseAccountUnauthorizedException
      * @throws \Venne\OpenAPI\Exception\EraseAccountForbiddenException
      * @throws \Venne\OpenAPI\Exception\EraseAccountNotFoundException
+     * @throws \Venne\OpenAPI\Exception\EraseAccountConflictException
      * @throws \Venne\OpenAPI\Exception\EraseAccountUnprocessableEntityException
      * @throws \Venne\OpenAPI\Exception\EraseAccountTooManyRequestsException
      * @throws \Venne\OpenAPI\Exception\EraseAccountServiceUnavailableException
@@ -141,6 +142,7 @@ final class Accounts
      * @throws \Venne\OpenAPI\Exception\CloseAccountForbiddenException
      * @throws \Venne\OpenAPI\Exception\CloseAccountNotFoundException
      * @throws \Venne\OpenAPI\Exception\CloseAccountMethodNotAllowedException
+     * @throws \Venne\OpenAPI\Exception\CloseAccountConflictException
      * @throws \Venne\OpenAPI\Exception\CloseAccountUnprocessableEntityException
      * @throws \Venne\OpenAPI\Exception\CloseAccountTooManyRequestsException
      * @throws \Venne\OpenAPI\Exception\CloseAccountServiceUnavailableException
@@ -166,6 +168,7 @@ final class Accounts
      * @throws \Venne\OpenAPI\Exception\ReopenAccountForbiddenException
      * @throws \Venne\OpenAPI\Exception\ReopenAccountNotFoundException
      * @throws \Venne\OpenAPI\Exception\ReopenAccountMethodNotAllowedException
+     * @throws \Venne\OpenAPI\Exception\ReopenAccountConflictException
      * @throws \Venne\OpenAPI\Exception\ReopenAccountUnprocessableEntityException
      * @throws \Venne\OpenAPI\Exception\ReopenAccountTooManyRequestsException
      * @throws \Venne\OpenAPI\Exception\ReopenAccountServiceUnavailableException
@@ -194,6 +197,7 @@ final class Accounts
      * @throws \Venne\OpenAPI\Exception\BlockAccountForbiddenException
      * @throws \Venne\OpenAPI\Exception\BlockAccountNotFoundException
      * @throws \Venne\OpenAPI\Exception\BlockAccountMethodNotAllowedException
+     * @throws \Venne\OpenAPI\Exception\BlockAccountConflictException
      * @throws \Venne\OpenAPI\Exception\BlockAccountRequestEntityTooLargeException
      * @throws \Venne\OpenAPI\Exception\BlockAccountUnprocessableEntityException
      * @throws \Venne\OpenAPI\Exception\BlockAccountTooManyRequestsException

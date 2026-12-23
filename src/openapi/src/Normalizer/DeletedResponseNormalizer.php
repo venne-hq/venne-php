@@ -49,6 +49,9 @@ class DeletedResponseNormalizer implements DenormalizerInterface, NormalizerInte
         if (\array_key_exists('deleted', $data)) {
             $object->deleted = $data['deleted'];
         }
+        if (\array_key_exists('merged_into', $data)) {
+            $object->mergedInto = $data['merged_into'];
+        }
         return $object;
     }
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
@@ -62,6 +65,9 @@ class DeletedResponseNormalizer implements DenormalizerInterface, NormalizerInte
             throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\Venne\OpenAPI\Model\DeletedResponse::class, 'deleted');
         }
         $dataArray['deleted'] = $data->deleted;
+        if (array_key_exists('mergedInto', get_object_vars($data)) && null !== ($data->mergedInto ?? null)) {
+            $dataArray['merged_into'] = $data->mergedInto;
+        }
         return $dataArray;
     }
     public function getSupportedTypes(?string $format = null): array

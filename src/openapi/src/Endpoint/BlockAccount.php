@@ -50,6 +50,7 @@ class BlockAccount extends \Venne\OpenAPI\Runtime\Client\BaseEndpoint implements
      * @throws \Venne\OpenAPI\Exception\BlockAccountForbiddenException
      * @throws \Venne\OpenAPI\Exception\BlockAccountNotFoundException
      * @throws \Venne\OpenAPI\Exception\BlockAccountMethodNotAllowedException
+     * @throws \Venne\OpenAPI\Exception\BlockAccountConflictException
      * @throws \Venne\OpenAPI\Exception\BlockAccountRequestEntityTooLargeException
      * @throws \Venne\OpenAPI\Exception\BlockAccountUnprocessableEntityException
      * @throws \Venne\OpenAPI\Exception\BlockAccountTooManyRequestsException
@@ -76,6 +77,9 @@ class BlockAccount extends \Venne\OpenAPI\Runtime\Client\BaseEndpoint implements
         }
         if ($contentType !== null && (405 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
             throw new \Venne\OpenAPI\Exception\BlockAccountMethodNotAllowedException($this->deserializeResponse($serializer, $body, 'Venne\OpenAPI\Model\HttpErrorBody', 'json'), $response);
+        }
+        if ($contentType !== null && (409 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
+            throw new \Venne\OpenAPI\Exception\BlockAccountConflictException($this->deserializeResponse($serializer, $body, 'Venne\OpenAPI\Model\HttpErrorBody', 'json'), $response);
         }
         if ($contentType !== null && (413 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
             throw new \Venne\OpenAPI\Exception\BlockAccountRequestEntityTooLargeException($this->deserializeResponse($serializer, $body, 'Venne\OpenAPI\Model\HttpErrorBody', 'json'), $response);

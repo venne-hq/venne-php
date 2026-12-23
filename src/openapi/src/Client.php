@@ -22,6 +22,7 @@ class Client extends \Venne\OpenAPI\Runtime\Client\Client
      * } $queryParameters
      * @throws \Venne\OpenAPI\Exception\ListVerificationSessionsUnauthorizedException
      * @throws \Venne\OpenAPI\Exception\ListVerificationSessionsForbiddenException
+     * @throws \Venne\OpenAPI\Exception\ListVerificationSessionsConflictException
      * @throws \Venne\OpenAPI\Exception\ListVerificationSessionsUnprocessableEntityException
      * @throws \Venne\OpenAPI\Exception\ListVerificationSessionsTooManyRequestsException
      * @throws \Venne\OpenAPI\Exception\ListVerificationSessionsServiceUnavailableException
@@ -196,6 +197,7 @@ class Client extends \Venne\OpenAPI\Runtime\Client\Client
      * } $queryParameters
      * @throws \Venne\OpenAPI\Exception\ListRiskChecksUnauthorizedException
      * @throws \Venne\OpenAPI\Exception\ListRiskChecksForbiddenException
+     * @throws \Venne\OpenAPI\Exception\ListRiskChecksConflictException
      * @throws \Venne\OpenAPI\Exception\ListRiskChecksUnprocessableEntityException
      * @throws \Venne\OpenAPI\Exception\ListRiskChecksTooManyRequestsException
      * @throws \Venne\OpenAPI\Exception\ListRiskChecksServiceUnavailableException
@@ -401,6 +403,7 @@ class Client extends \Venne\OpenAPI\Runtime\Client\Client
      * } $queryParameters
      * @throws \Venne\OpenAPI\Exception\ListAlertsUnauthorizedException
      * @throws \Venne\OpenAPI\Exception\ListAlertsForbiddenException
+     * @throws \Venne\OpenAPI\Exception\ListAlertsConflictException
      * @throws \Venne\OpenAPI\Exception\ListAlertsUnprocessableEntityException
      * @throws \Venne\OpenAPI\Exception\ListAlertsTooManyRequestsException
      * @throws \Venne\OpenAPI\Exception\ListAlertsServiceUnavailableException
@@ -511,6 +514,7 @@ class Client extends \Venne\OpenAPI\Runtime\Client\Client
      * @throws \Venne\OpenAPI\Exception\EraseAccountUnauthorizedException
      * @throws \Venne\OpenAPI\Exception\EraseAccountForbiddenException
      * @throws \Venne\OpenAPI\Exception\EraseAccountNotFoundException
+     * @throws \Venne\OpenAPI\Exception\EraseAccountConflictException
      * @throws \Venne\OpenAPI\Exception\EraseAccountUnprocessableEntityException
      * @throws \Venne\OpenAPI\Exception\EraseAccountTooManyRequestsException
      * @throws \Venne\OpenAPI\Exception\EraseAccountServiceUnavailableException
@@ -526,7 +530,7 @@ class Client extends \Venne\OpenAPI\Runtime\Client\Client
      * Retrieve an account
      *
      * Retrieves an account.
-     * Returns the account. An erased account returns its `id` with `deleted` set to `true`.
+     * Returns the account. An erased account returns its `id` with `deleted` set to `true`. An account merged into another also returns `merged_into`. Use that ID from then on.
      * @param string $id The ID of the account, prefixed with `acc_`.
      * @throws \Venne\OpenAPI\Exception\GetAccountUnauthorizedException
      * @throws \Venne\OpenAPI\Exception\GetAccountForbiddenException
@@ -579,6 +583,7 @@ class Client extends \Venne\OpenAPI\Runtime\Client\Client
      * @throws \Venne\OpenAPI\Exception\CloseAccountForbiddenException
      * @throws \Venne\OpenAPI\Exception\CloseAccountNotFoundException
      * @throws \Venne\OpenAPI\Exception\CloseAccountMethodNotAllowedException
+     * @throws \Venne\OpenAPI\Exception\CloseAccountConflictException
      * @throws \Venne\OpenAPI\Exception\CloseAccountUnprocessableEntityException
      * @throws \Venne\OpenAPI\Exception\CloseAccountTooManyRequestsException
      * @throws \Venne\OpenAPI\Exception\CloseAccountServiceUnavailableException
@@ -603,6 +608,7 @@ class Client extends \Venne\OpenAPI\Runtime\Client\Client
      * @throws \Venne\OpenAPI\Exception\ReopenAccountForbiddenException
      * @throws \Venne\OpenAPI\Exception\ReopenAccountNotFoundException
      * @throws \Venne\OpenAPI\Exception\ReopenAccountMethodNotAllowedException
+     * @throws \Venne\OpenAPI\Exception\ReopenAccountConflictException
      * @throws \Venne\OpenAPI\Exception\ReopenAccountUnprocessableEntityException
      * @throws \Venne\OpenAPI\Exception\ReopenAccountTooManyRequestsException
      * @throws \Venne\OpenAPI\Exception\ReopenAccountServiceUnavailableException
@@ -630,6 +636,7 @@ class Client extends \Venne\OpenAPI\Runtime\Client\Client
      * @throws \Venne\OpenAPI\Exception\BlockAccountForbiddenException
      * @throws \Venne\OpenAPI\Exception\BlockAccountNotFoundException
      * @throws \Venne\OpenAPI\Exception\BlockAccountMethodNotAllowedException
+     * @throws \Venne\OpenAPI\Exception\BlockAccountConflictException
      * @throws \Venne\OpenAPI\Exception\BlockAccountRequestEntityTooLargeException
      * @throws \Venne\OpenAPI\Exception\BlockAccountUnprocessableEntityException
      * @throws \Venne\OpenAPI\Exception\BlockAccountTooManyRequestsException

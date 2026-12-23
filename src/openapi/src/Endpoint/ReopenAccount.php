@@ -43,6 +43,7 @@ class ReopenAccount extends \Venne\OpenAPI\Runtime\Client\BaseEndpoint implement
      * @throws \Venne\OpenAPI\Exception\ReopenAccountForbiddenException
      * @throws \Venne\OpenAPI\Exception\ReopenAccountNotFoundException
      * @throws \Venne\OpenAPI\Exception\ReopenAccountMethodNotAllowedException
+     * @throws \Venne\OpenAPI\Exception\ReopenAccountConflictException
      * @throws \Venne\OpenAPI\Exception\ReopenAccountUnprocessableEntityException
      * @throws \Venne\OpenAPI\Exception\ReopenAccountTooManyRequestsException
      * @throws \Venne\OpenAPI\Exception\ReopenAccountServiceUnavailableException
@@ -68,6 +69,9 @@ class ReopenAccount extends \Venne\OpenAPI\Runtime\Client\BaseEndpoint implement
         }
         if ($contentType !== null && (405 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
             throw new \Venne\OpenAPI\Exception\ReopenAccountMethodNotAllowedException($this->deserializeResponse($serializer, $body, 'Venne\OpenAPI\Model\HttpErrorBody', 'json'), $response);
+        }
+        if ($contentType !== null && (409 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
+            throw new \Venne\OpenAPI\Exception\ReopenAccountConflictException($this->deserializeResponse($serializer, $body, 'Venne\OpenAPI\Model\HttpErrorBody', 'json'), $response);
         }
         if ($contentType !== null && (422 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
             throw new \Venne\OpenAPI\Exception\ReopenAccountUnprocessableEntityException($this->deserializeResponse($serializer, $body, 'Venne\OpenAPI\Model\HttpErrorBody', 'json'), $response);

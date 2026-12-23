@@ -63,6 +63,7 @@ class ListRiskChecks extends \Venne\OpenAPI\Runtime\Client\BaseEndpoint implemen
      *
      * @throws \Venne\OpenAPI\Exception\ListRiskChecksUnauthorizedException
      * @throws \Venne\OpenAPI\Exception\ListRiskChecksForbiddenException
+     * @throws \Venne\OpenAPI\Exception\ListRiskChecksConflictException
      * @throws \Venne\OpenAPI\Exception\ListRiskChecksUnprocessableEntityException
      * @throws \Venne\OpenAPI\Exception\ListRiskChecksTooManyRequestsException
      * @throws \Venne\OpenAPI\Exception\ListRiskChecksServiceUnavailableException
@@ -82,6 +83,9 @@ class ListRiskChecks extends \Venne\OpenAPI\Runtime\Client\BaseEndpoint implemen
         }
         if ($contentType !== null && (403 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
             throw new \Venne\OpenAPI\Exception\ListRiskChecksForbiddenException($this->deserializeResponse($serializer, $body, 'Venne\OpenAPI\Model\HttpErrorBody', 'json'), $response);
+        }
+        if ($contentType !== null && (409 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
+            throw new \Venne\OpenAPI\Exception\ListRiskChecksConflictException($this->deserializeResponse($serializer, $body, 'Venne\OpenAPI\Model\HttpErrorBody', 'json'), $response);
         }
         if ($contentType !== null && (422 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
             throw new \Venne\OpenAPI\Exception\ListRiskChecksUnprocessableEntityException($this->deserializeResponse($serializer, $body, 'Venne\OpenAPI\Model\HttpErrorBody', 'json'), $response);

@@ -15,7 +15,7 @@ class CreateRiskCheckConflictException extends ConflictException
         private readonly \Symfony\Contracts\HttpClient\ResponseInterface $response
     )
     {
-        parent::__construct('The account is closed');
+        parent::__construct('The account is closed, or was merged into another');
     }
     public function getHttpErrorBody(): \Venne\OpenAPI\Model\HttpErrorBody
     {

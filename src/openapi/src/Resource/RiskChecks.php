@@ -71,6 +71,7 @@ final class RiskChecks
      * } $queryParameters
      * @throws \Venne\OpenAPI\Exception\ListRiskChecksUnauthorizedException
      * @throws \Venne\OpenAPI\Exception\ListRiskChecksForbiddenException
+     * @throws \Venne\OpenAPI\Exception\ListRiskChecksConflictException
      * @throws \Venne\OpenAPI\Exception\ListRiskChecksUnprocessableEntityException
      * @throws \Venne\OpenAPI\Exception\ListRiskChecksTooManyRequestsException
      * @throws \Venne\OpenAPI\Exception\ListRiskChecksServiceUnavailableException

@@ -9,7 +9,7 @@ class GetAccount extends \Venne\OpenAPI\Runtime\Client\BaseEndpoint implements \
      * Retrieve an account
      *
      * Retrieves an account.
-     * Returns the account. An erased account returns its `id` with `deleted` set to `true`.
+     * Returns the account. An erased account returns its `id` with `deleted` set to `true`. An account merged into another also returns `merged_into`. Use that ID from then on.
      * @param string $id The ID of the account, prefixed with `acc_`.
      */
     public function __construct(string $id)

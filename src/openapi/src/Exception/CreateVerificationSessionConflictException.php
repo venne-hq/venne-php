@@ -15,7 +15,7 @@ class CreateVerificationSessionConflictException extends ConflictException
         private readonly \Symfony\Contracts\HttpClient\ResponseInterface $response
     )
     {
-        parent::__construct('The person already has a session for this flow, or the account is closed');
+        parent::__construct('The person already has a session for this flow, or the account is closed or was merged into another');
     }
     public function getHttpErrorBody(): \Venne\OpenAPI\Model\HttpErrorBody
     {
