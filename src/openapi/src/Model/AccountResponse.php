@@ -53,7 +53,7 @@ class AccountResponse
      */
     public ?PublicAddress $address;
     /**
-     * The ID of the artefact holding the person's face scan, prefixed with `art_`. The image is never returned. `null` when the account has none.
+     * The ID of the artefact holding the person's face, prefixed with `art_`. Either a `FACE_SCAN` you uploaded or the `LIVENESS_SCAN` from their verification. `null` when the account has none.
      *
      * @var string|null
      */
