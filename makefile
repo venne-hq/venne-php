@@ -13,6 +13,7 @@ generate:
 		echo "No public v2 endpoints besides POST /risk — leaving src/ unchanged."; \
 		exit 0; \
 	fi; \
+	php scripts/without-deleted-unions.php swagger-v2.json && \
 	vendor/bin/jane-openapi generate --config-file=.jane-openapi && \
 	php scripts/generate-resources.php swagger-v2.json src/openapi/src 'Venne\OpenAPI' && \
 	composer dump-autoload && \
