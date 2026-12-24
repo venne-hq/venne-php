@@ -11,7 +11,7 @@ class RetrieveSessionResponse
      */
     public string $id;
     /**
-     * See [How verification sessions work](/verification-sessions).
+     * See [Verification sessions](/verification-sessions).
      * 
      * | Value | Meaning |
      * |---|---|
